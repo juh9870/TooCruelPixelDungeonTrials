@@ -88,14 +88,14 @@ fun Level.applyProtectedGoods() {
         ) {
             if (headstart && it is ScrollOfUpgrade && allowedSoU > 0) {
                 allowedSoU--
-                return@transformItems it
-            }
-            if (headstart && it is PotionOfStrength && allowedPoS > 0) {
+                it
+            } else if (headstart && it is PotionOfStrength && allowedPoS > 0) {
                 allowedPoS--
-                return@transformItems it
+                it
+            } else {
+                Buff.affect(Dungeon.hero, ProtectedGoodsTracker::class.java).addItem(it)
+                IOU.protected(it)
             }
-            Buff.affect(Dungeon.hero, ProtectedGoodsTracker::class.java).addItem(it)
-            IOU.protected(it)
         } else {
             it
         }

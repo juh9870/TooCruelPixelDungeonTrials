@@ -15,8 +15,10 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.Exterminating
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.HoldingHeap
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.StoredHeapData
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.effects.CustomBlobCellEmission
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isItemProtectedFromModifiers
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isLevelBossOrSpecial
 import com.shatteredpixel.shatteredpixeldungeon.utils.BitPaint
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog
@@ -25,6 +27,7 @@ import com.watabou.noosa.particles.Emitter
 import com.watabou.noosa.particles.PixelParticle.Shrinking
 import com.watabou.utils.Bundle
 import com.watabou.utils.Random
+import java.util.LinkedList
 
 class ExterminationItemLock :
     Blob(),
@@ -88,15 +91,32 @@ class ExterminationItemLock :
         level: Level,
         heap: Heap,
     ) {
+        val grouped = heap.items.groupBy { level.isItemProtectedFromModifiers(it) }
+        val protected = grouped[true] ?: listOf()
+        val unprotected = grouped[false] ?: listOf()
+
+        if (unprotected.isEmpty()) {
+            return
+        } else if (protected.isNotEmpty()) {
+            heap.items = LinkedList(unprotected)
+        }
+
         if (cur == null || cur[heap.pos] <= 0) {
             seed(level, heap.pos, 1)
         }
 
-        originalHeaps[heap.pos] = StoredHeapData.fromHeap(heap)
-        if (level == Dungeon.level) {
+        val originalHeap = StoredHeapData.fromHeap(heap)
+        val pos = heap.pos
+        originalHeaps[pos] = originalHeap
+
+        if (protected.isNotEmpty()) {
+            heap.items.clear()
+            heap.items.addAll(protected)
+            heap.sprite?.view(heap)
+        } else if (level == Dungeon.level) {
             heap.destroy()
         } else {
-            level.heaps.remove(heap.pos)
+            level.heaps.remove(pos)
         }
     }
 
@@ -104,15 +124,30 @@ class ExterminationItemLock :
         level: Level,
         mimic: Mimic,
     ) {
+        val stored = StoredHeapData.fromMimic(mimic)
+        val protected = stored.separateItems { level.isItemProtectedFromModifiers(it) }
+
+        // All items are protected, bail
+        if (stored.isEmpty()) {
+            return
+        }
+
         if (cur == null || cur[mimic.pos] <= 0) {
             seed(level, mimic.pos, 1)
         }
 
-        originalHeaps[mimic.pos] = StoredHeapData.fromMimic(mimic)
-
-        level.mobs.remove(mimic)
-        Actor.remove(mimic)
-        mimic.sprite?.killAndErase()
+        originalHeaps[mimic.pos] = stored
+        9
+        if (protected.isNotEmpty()) {
+            mimic.items.clear()
+            protected.holderClass = null
+            protected.flatten()
+            Buff.affect(mimic, HoldingHeap::class.java).set(protected)
+        } else {
+            level.mobs.remove(mimic)
+            Actor.remove(mimic)
+            mimic.sprite?.killAndErase()
+        }
     }
 
     fun lockStatue(

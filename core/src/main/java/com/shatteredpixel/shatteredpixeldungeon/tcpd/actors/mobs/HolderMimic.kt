@@ -24,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.HoldingHeap
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.PersistHeapNestingBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isNoneOr
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isSomeAnd
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.filterInPlace
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.filterMapInPlace
 import com.watabou.utils.BArray
 import com.watabou.utils.Bundlable
@@ -71,15 +72,21 @@ inline fun Mob.transformItems(crossinline cb: (Item) -> Item?): Mob? {
 
         val newArmor = (this as? ArmoredStatue)?.armor?.let { armor -> cb(armor) }
 
-        if (newWeapon is MeleeWeapon && this is ArmoredStatue && newArmor is Armor) {
-            this.weapon = newWeapon
-            this.armor = newArmor
-        } else if (newWeapon is MeleeWeapon) {
-            this.weapon = newWeapon
-        } else {
-            transformIntoMimic = true
-            newWeapon?.let { extraItems.add(it) }
-            newArmor?.let { extraItems.add(it) }
+        when (newWeapon) {
+            is MeleeWeapon if this is ArmoredStatue && newArmor is Armor -> {
+                this.weapon = newWeapon
+                this.armor = newArmor
+            }
+
+            is MeleeWeapon -> {
+                this.weapon = newWeapon
+            }
+
+            else -> {
+                transformIntoMimic = true
+                newWeapon?.let { extraItems.add(it) }
+                newArmor?.let { extraItems.add(it) }
+            }
         }
     }
 
@@ -360,6 +367,39 @@ class StoredHeapData : Bundlable {
         return StoredHeapData().also { it.restoreFromBundle(b) }
     }
 
+    fun filterInPlace(criterion: (Item) -> Boolean) {
+        items.filterInPlace(criterion)
+
+        for (h in childHeaps) {
+            h.filterInPlace(criterion)
+        }
+        childHeaps.filterInPlace { it.isNotEmpty() }
+    }
+
+    fun flatten() {
+        val heaps = childHeaps.toList()
+        childHeaps.clear()
+        for (h in heaps) {
+            h.mergeInto(this)
+        }
+    }
+
+    fun isEmpty(): Boolean = items.isEmpty() && childHeaps.all { it.isEmpty() }
+
+    fun isNotEmpty(): Boolean = !isEmpty()
+
+    /**
+     * Separates out the items matching the criterion and returns them as a separate heap
+     *
+     * This may leave `this` stored heap empty
+     */
+    inline fun separateItems(crossinline criterion: (Item) -> Boolean): StoredHeapData {
+        val copied = copy()
+        copied.filterInPlace { criterion(it) }
+        filterInPlace { !criterion(it) }
+        return copied
+    }
+
     fun clear() {
         items.clear()
         childHeaps.clear()
@@ -477,10 +517,8 @@ class StoredHeapData : Bundlable {
 
         fun fromMimic(mimic: Mimic): StoredHeapData =
             fromMobRaw(mimic).also {
-                if (mimic.items != null) it.items.addAll(mimic.items)
-                for (buff in mimic.buffs(HoldingHeap::class.java)) {
-                    buff.heap().mergeInto(it)
-                    buff.detach()
+                if (mimic.items != null) {
+                    it.items.addAll(mimic.items)
                 }
             }
 

@@ -23,13 +23,11 @@ fun Level.applyExtermination() {
 
     val exterminateItemHolders = Modifier.MIMICS.active()
 
-    val requireReachable = Modifier.POSTPAID_LOOT.active()
-    if (requireReachable) {
-        PathFinder.buildDistanceMap(
-            getTransition(null).cell(),
-            BArray.or(passable, avoid, null),
-        )
-    }
+    PathFinder.buildDistanceMap(
+        getTransition(null).cell(),
+        BArray.or(passable, avoid, null),
+    )
+
     if (Modifier.POSTPAID_LOOT.active()) {
         val lock = ExterminationItemLock()
         blobs[ExterminationItemLock::class.java] = lock
@@ -45,7 +43,7 @@ fun Level.applyExtermination() {
     var appliedToAny = false
     for (m in mobs) {
         if (!exterminateItemHolders && (m is Mimic || m is Statue)) continue
-        if (requireReachable && PathFinder.distance[m.pos] == Integer.MAX_VALUE) continue
+        if (PathFinder.distance[m.pos] == Integer.MAX_VALUE) continue
         Buff.affect(m, Exterminating::class.java)
         appliedToAny = true
     }

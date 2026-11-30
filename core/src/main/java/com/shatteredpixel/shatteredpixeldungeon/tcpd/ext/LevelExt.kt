@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon.tcpd.ext
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
+import com.shatteredpixel.shatteredpixeldungeon.items.keys.Key
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping
 import com.shatteredpixel.shatteredpixeldungeon.levels.CavesLevel
 import com.shatteredpixel.shatteredpixeldungeon.levels.CityLevel
@@ -73,7 +74,27 @@ fun Level.isDoor(cell: Int): Boolean {
         terrain == Terrain.CRYSTAL_DOOR
 }
 
+/**
+ * Applies transformation to all items in the level according to callback
+ *
+ * If callback returns null, that item is deleted
+ *
+ * Modifier-protected items are excluded
+ */
 inline fun Level.transformItems(crossinline cb: (Item) -> Item?) {
+    transformItemsUnsafe {
+        if (isItemProtectedFromModifiers(it)) {
+            it
+        } else {
+            cb(it)
+        }
+    }
+}
+
+/**
+ * Transforms all items without any safeguards for keys or other important stuff
+ */
+inline fun Level.transformItemsUnsafe(crossinline cb: (Item) -> Item?) {
     val heaps = heaps.iterator()
     while (heaps.hasNext()) {
         val h = heaps.next()
@@ -188,3 +209,5 @@ private val cityTrapChances by lazy { getTrapData(CityLevel()) }
 private val hallsTrapChances by lazy { getTrapData(HallsLevel()) }
 
 fun isLevelBossOrSpecial(): Boolean = Dungeon.bossLevel() || Dungeon.depth == 26 || Dungeon.branch == 1
+
+fun Level.isItemProtectedFromModifiers(item: Item): Boolean = item is Key
