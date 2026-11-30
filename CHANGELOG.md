@@ -6,6 +6,10 @@
 
 > Released on ReleaseDate
 
+### Fixed
+
+- New android build tools version compat (by juh9870)
+
 ## [0.18.0]
 
 > Released on 2026-11-30
