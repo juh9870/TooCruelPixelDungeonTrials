@@ -21,6 +21,7 @@ class ProtectedGoodsTracker :
     init {
         // act just before hero
         actPriority = HERO_PRIO + 1
+        revivePersists = true
     }
 
     private val items: MutableList<Item> = mutableListOf()
