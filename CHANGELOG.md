@@ -6,14 +6,18 @@
 
 > Released on ReleaseDate
 
+## [0.18.0]
+
+> Released on 2026-11-30
+
 ### Added
 
-- Updated SHPD to v4.0.3 (by juh9870)
+- Updated SHPD to v4.0.3
 
 ### Fixed
 
-- Various small big fixes (don't remember, sry) (by juh9870)
-- Crash in main menu when UI is hidden (by juh9870)
+- Various small big fixes (don't remember, sry)
+- Crash in main menu when UI is hidden
 
 ## [0.17.3]
 
@@ -514,7 +518,8 @@
 - Project seeded on top of Shattered Pixel Dungeon v3.0.0
 
 <!-- next-url -->
-[Unreleased]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.17.3...HEAD
+[Unreleased]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.18.0...HEAD
+[0.18.0]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.17.3...TCPD-0.18.0
 [0.17.3]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.17.2...TCPD-0.17.3
 [0.17.2]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.17.1...TCPD-0.17.2
 [0.17.1]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.17.0...TCPD-0.17.1
