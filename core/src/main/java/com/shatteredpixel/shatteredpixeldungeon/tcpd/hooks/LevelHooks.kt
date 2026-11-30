@@ -71,16 +71,52 @@ fun headStartRequiredSoU(): Int = if (Modifier.PRISON_EXPRESS.active()) 3 else 2
     level = RequiresOptIn.Level.ERROR,
 )
 @Retention(AnnotationRetention.BINARY)
-@Target(AnnotationTarget.FUNCTION)
+@Target(AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY)
 annotation class LevelCreationHooks
 
 @OptIn(LevelCreationHooks::class)
 fun Level.postCreateHook() {
-    if (Modifier.DROUGHT.active()) {
-        applyDrought()
-    }
+    applyItemPopulationModifiers()
+
+    applyTerrainModifications()
+
+    applyItemModifications()
+
+    applyEnemyModifications()
+
+    placeGuaranteedItemsNearEntrance()
+}
+
+// Apply modifiers that add or remove items on a level
+@LevelCreationHooks
+private fun Level.applyItemPopulationModifiers() {
     if (Modifier.SECOND_TRY.active()) {
         applySecondTry()
+    }
+    if (Modifier.LOOT_PARADISE.active()) {
+        applyLootParadise()
+    }
+    if (Modifier.FORCED_PACIFISM.active()) {
+        guaranteedItemsToPlaceNearEntrance.add(PhaseShift())
+    }
+}
+
+// Apply modifiers that edit existing items on the level
+@LevelCreationHooks
+private fun Level.applyItemModifications() {
+    if (Modifier.CURSED.active()) {
+        applyCursed()
+    }
+    if (Modifier.PROTECTED_GOODS.active()) {
+        applyProtectedGoods()
+    }
+}
+
+// Apply modifiers that modify terrain, but don't impact items
+@LevelCreationHooks
+private fun Level.applyTerrainModifications() {
+    if (Modifier.DROUGHT.active()) {
+        applyDrought()
     }
     if (Modifier.HOLY_WATER.active()) {
         applyHolyWater()
@@ -88,12 +124,19 @@ fun Level.postCreateHook() {
     if (Modifier.LOFT.active()) {
         applyLoft()
     }
-    if (Modifier.LOOT_PARADISE.active()) {
-        applyLootParadise()
+    if (Modifier.THUNDERSTRUCK.active()) {
+        applyThunderstruck()
     }
-    if (Modifier.CURSED.active()) {
-        applyCursed()
+    if (Modifier.OVER_THE_EDGE.active()) {
+        applyOverTheEdge()
     }
+    if (Modifier.DOMAIN_OF_HELL.active()) {
+        applyDomainOfHell()
+    }
+}
+// Apply modifiers that create or edit enemies
+@LevelCreationHooks
+private fun Level.applyEnemyModifications() {
     if (Modifier.MIMICS.active()) {
         applyMimics()
     }
@@ -112,25 +155,9 @@ fun Level.postCreateHook() {
     if (Modifier.RECURSIVE_HIERARCHY.active()) {
         applyRecursiveHierarchy()
     }
-    if (Modifier.THUNDERSTRUCK.active()) {
-        applyThunderstruck()
-    }
-    if (Modifier.OVER_THE_EDGE.active()) {
-        applyOverTheEdge()
-    }
-    if (Modifier.DOMAIN_OF_HELL.active()) {
-        applyDomainOfHell()
-    }
-    if (Modifier.PROTECTED_GOODS.active()) {
-        applyProtectedGoods()
-    }
-    if (Modifier.FORCED_PACIFISM.active()) {
-        guaranteedItemsToPlaceNearEntrance.add(PhaseShift())
-    }
-
-    placeGuaranteedItemsNearEntrance()
 }
 
+@LevelCreationHooks
 private fun Level.placeGuaranteedItemsNearEntrance() {
     if (guaranteedItemsToPlaceNearEntrance.isEmpty()) return
     getTransition(LevelTransition.Type.REGULAR_ENTRANCE)?.let { transition ->
@@ -151,7 +178,7 @@ private fun Level.placeGuaranteedItemsNearEntrance() {
     guaranteedItemsToPlaceNearEntrance.clear()
 }
 
-@OptIn(LevelCreationHooks::class)
+@LevelCreationHooks
 val guaranteedItemsToPlaceNearEntrance = mutableListOf<Item>()
 
 @Suppress("NAME_SHADOWING")
