@@ -40,7 +40,7 @@ import com.badlogic.gdx.backends.android.AndroidAudio;
 import com.badlogic.gdx.backends.android.AsynchronousAndroidAudio;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeType;
 import com.badlogic.gdx.utils.GdxNativesLoader;
-import com.rohitss.uceh.UCEHandler;
+import com.jorexdeveloper.eh.EH;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
@@ -63,11 +63,12 @@ public class AndroidLauncher extends AndroidApplication {
 	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
-		new UCEHandler.Builder(this).addCommaSeparatedEmailAddresses("juh9870@gmail.com").build();
-
 		try {
 			GdxNativesLoader.load();
 			FreeType.initFreeType();
+            new EH.Builder(this)
+                    .addEmailAddresses("juh9870@gmail.com")
+                    .init();
 		} catch (Exception e){
 			GdxNativesLoader.disableNativesLoading = true;
 			AndroidMissingNativesHandler.error = e;

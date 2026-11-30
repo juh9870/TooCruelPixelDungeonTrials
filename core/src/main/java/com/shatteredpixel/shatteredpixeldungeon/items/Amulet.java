@@ -49,6 +49,7 @@ public class Amulet extends Item {
 	private static final String AC_END = "END";
 	private static final String AC_DESCEND = "DESCEND";
 	private static final String AC_IMMORTAL = "IMMORTAL";
+	private static final String AC_CRASH = "CRASH";
 
 	{
 		image = ItemSpriteSheet.AMULET;
@@ -71,6 +72,7 @@ public class Amulet extends Item {
 		if(Modifiers.Companion.debugModeActive()) {
 			actions.add(AC_DESCEND);
 			actions.add(AC_IMMORTAL);
+			actions.add(AC_CRASH);
 		}
 		return actions;
 	}
@@ -89,7 +91,9 @@ public class Amulet extends Item {
 				LevelHooksKt.transitionNow(Dungeon.level, LevelTransition.Type.REGULAR_EXIT, true);
 			} else if(action.equals(AC_IMMORTAL)) {
 				Buff.affect(hero, Invulnerability.class, 1000);
-			}
+			} else if(action.equals(AC_CRASH)) {
+                throw new Error("Crash requested via amulet action");
+            }
 		}
 	}
 	
