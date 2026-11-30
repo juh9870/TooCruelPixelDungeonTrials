@@ -19,6 +19,10 @@ import com.watabou.utils.PathFinder
 class BossRush : Buff() {
     private var announcements = MAX_ANNOUNCEMENTS
 
+    init {
+        revivePersists = true
+    }
+
     override fun act(): Boolean {
         if (Dungeon.depth == 26) {
             detach()

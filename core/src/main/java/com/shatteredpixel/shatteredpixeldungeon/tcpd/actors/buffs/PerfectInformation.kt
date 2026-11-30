@@ -13,6 +13,10 @@ class PerfectInformation :
     SwitchLevelBuff {
     private var wantMM = true
 
+    init {
+        revivePersists = true
+    }
+
     override fun act(): Boolean {
         prolong(target, MindVision::class.java, MindVision.DURATION)
         prolong(target, Awareness::class.java, Awareness.DURATION)

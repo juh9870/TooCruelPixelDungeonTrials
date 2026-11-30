@@ -13,6 +13,7 @@ class SteelBody : NoDetachShieldBuff() {
     init {
         // Act after the Hero and other healing effects
         actPriority = HERO_PRIO - 2
+        revivePersists = true
     }
 
     var partialShielding = 0f

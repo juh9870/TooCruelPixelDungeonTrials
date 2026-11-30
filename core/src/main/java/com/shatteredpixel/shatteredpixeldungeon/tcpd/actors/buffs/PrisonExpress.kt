@@ -18,6 +18,10 @@ import com.watabou.utils.PathFinder
 class PrisonExpress : Buff() {
     private var announcements = MAX_ANNOUNCEMENTS
 
+    init {
+        revivePersists = true
+    }
+
     override fun act(): Boolean {
         if (Dungeon.depth >= 6) {
             detach()

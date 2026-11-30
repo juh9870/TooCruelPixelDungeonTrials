@@ -14,6 +14,7 @@ class GoldenBody : NoDetachShieldBuff() {
     init {
         // Act after the Hero and other healing effects
         actPriority = HERO_PRIO - 2
+        revivePersists = true
     }
 
     override fun attachTo(target: Char?): Boolean =

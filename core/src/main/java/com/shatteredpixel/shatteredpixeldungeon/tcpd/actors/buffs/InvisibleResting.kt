@@ -9,6 +9,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator
 
 class InvisibleResting : Buff() {
+    init {
+        revivePersists = true
+    }
     override fun act(): Boolean {
         val t = target
         val sleeping =

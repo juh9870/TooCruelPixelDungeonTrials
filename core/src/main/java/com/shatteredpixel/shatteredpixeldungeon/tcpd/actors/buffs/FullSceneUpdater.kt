@@ -9,6 +9,7 @@ class FullSceneUpdater : Buff() {
     init {
         // act before everything, so even the VFX update properly
         actPriority = VFX_PRIO + 1
+        revivePersists = true
     }
 
     var walls = false
