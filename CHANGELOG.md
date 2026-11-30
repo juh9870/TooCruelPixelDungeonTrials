@@ -6,6 +6,15 @@
 
 > Released on ReleaseDate
 
+### Added
+
+- Updated SHPD to v4.0.3 (by juh9870)
+
+### Fixed
+
+- Various small big fixes (don't remember, sry) (by juh9870)
+- Crash in main menu when UI is hidden (by juh9870)
+
 ## [0.17.3]
 
 > Released on 2026-01-16
