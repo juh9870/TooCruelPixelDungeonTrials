@@ -18,6 +18,7 @@ class RetieredBuff :
     init {
         // act right after hero to process new weapons
         actPriority = HERO_PRIO - 1
+        revivePersists = true
     }
 
     private var tiers: TiersMap = TiersMap()
