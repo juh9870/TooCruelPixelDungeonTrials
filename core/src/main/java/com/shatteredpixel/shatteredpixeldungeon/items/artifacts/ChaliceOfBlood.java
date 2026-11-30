@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -83,8 +83,10 @@ public class ChaliceOfBlood extends Artifact {
 
 			float deathChance = 0;
 
-			if (totalHeroHP < maxDmg) {
-				deathChance = (maxDmg - totalHeroHP) / (float) (maxDmg - minDmg);
+			if (totalHeroHP <= maxDmg) {
+				//initial death chance is the number of results that will kill you divided by total possible results
+				//subtract 1 from hero HP as we want to include dmg == hp as a kill
+				deathChance = (maxDmg - (totalHeroHP-1)) / (float) ((maxDmg - minDmg)+1);
 				if (deathChance < 0.5f) {
 					deathChance = (float) Math.pow(2 * deathChance, 2) / 2f;
 				} else if (deathChance < 1f) {

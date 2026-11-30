@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -336,7 +336,7 @@ abstract public class ClassArmor extends Armor {
 		public boolean act() {
 			if (Regeneration.regenOn()) {
 				float chargeGain = 100 / 500f; //500 turns to full charge
-				chargeGain *= RingOfEnergy.armorChargeMultiplier(target);
+				chargeGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
 				charge += chargeGain;
 				updateQuickslot();
 				if (charge > 100) {

@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,6 +42,13 @@ public class ArmoredBrute extends Brute {
 		//see rollToDropLoot
 		loot = Generator.Category.ARMOR;
 		lootChance = 1f;
+	}
+
+	@Override
+	public int damageRoll() {
+		return buff(ArmoredRage.class) != null ?
+				Random.NormalIntRange( 15, 40 ) :
+				Random.NormalIntRange( 5, 25 );
 	}
 	
 	@Override

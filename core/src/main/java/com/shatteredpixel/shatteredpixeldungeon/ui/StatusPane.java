@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -40,6 +40,7 @@ import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.ColorMath;
@@ -59,6 +60,7 @@ public class StatusPane extends Component {
 
 	private Image shieldHP;
 	private Image hp;
+	private Image Dot; //a visual darkening over HP and shield that shows total incoming DOT
 	private BitmapText hpText;
 	private Button heroInfoOnBar;
 
@@ -108,6 +110,19 @@ public class StatusPane extends Component {
 
 		heroInfo = new Button(){
 			@Override
+			protected void onPointerDown() {
+				Sample.INSTANCE.play( Assets.Sounds.CLICK );
+				bg.brightness(1.2f);
+				heroPaneCutout.brightness(1.2f);
+			}
+
+			@Override
+			protected void onPointerUp() {
+				bg.resetColor();
+				heroPaneCutout.resetColor();
+			}
+
+			@Override
 			protected void onClick () {
 				Camera.main.panTo( Dungeon.hero.sprite.center(), 5f );
 				GameScene.show( new WndHero() );
@@ -141,11 +156,30 @@ public class StatusPane extends Component {
 		else        hp = new Image(asset, 0, 40, 50, 4);
 		add( hp );
 
+		if (large)  Dot = new Image(asset, 0, 103, 128, 9);
+		else        Dot = new Image(asset, 0, 40, 50, 4);
+		Dot.hardlight(0, 0, 0);
+		Dot.alpha(0.25f);
+		add( Dot );
+
 		hpText = new BitmapText(PixelScene.pixelFont);
 		hpText.alpha(0.6f);
 		add(hpText);
 
 		heroInfoOnBar = new Button(){
+			@Override
+			protected void onPointerDown() {
+				Sample.INSTANCE.play( Assets.Sounds.CLICK );
+				bg.brightness(1.2f);
+				heroPaneCutout.brightness(1.2f);
+			}
+
+			@Override
+			protected void onPointerUp() {
+				bg.resetColor();
+				heroPaneCutout.resetColor();
+			}
+
 			@Override
 			protected void onClick () {
 				Camera.main.panTo( Dungeon.hero.sprite.center(), 5f );
@@ -204,8 +238,8 @@ public class StatusPane extends Component {
 			exp.x = x + 30;
 			exp.y = y + 30;
 
-			hp.x = shieldHP.x = x + 30;
-			hp.y = shieldHP.y = y + 19;
+			hp.x = shieldHP.x = Dot.x = x + 30;
+			hp.y = shieldHP.y = Dot.y = y + 19;
 
 			hpText.x = hp.x + (128 - hpText.width())/2f;
 			hpText.y = hp.y + 1;
@@ -248,8 +282,8 @@ public class StatusPane extends Component {
 				shieldHP.frame(50-hpWidth, 44, 50, 4);
 			}
 
-			hp.x = shieldHP.x = hpleft;
-			hp.y = shieldHP.y = y + 2;
+			hp.x = shieldHP.x = Dot.x = hpleft;
+			hp.y = shieldHP.y = Dot.y = y + 2;
 
 			hpText.scale.set(PixelScene.align(0.5f));
 			hpText.x = hp.x + 1;
@@ -292,6 +326,7 @@ public class StatusPane extends Component {
 		
 		int health = Dungeon.hero.HP;
 		int shield = Dungeon.hero.shielding();
+		int incomingDOT = Dungeon.hero.incomingDOT();
 		int max = Dungeon.hero.HT;
 
 		if (!Dungeon.hero.isAlive()) {
@@ -309,15 +344,19 @@ public class StatusPane extends Component {
 
 		float healthPercent = health/(float)max;
 		float shieldPercent = shield/(float)max;
+		float DOTPercent    = incomingDOT/(float)max;
 
 		if (healthPercent + shieldPercent > 1f){
 			float excess = healthPercent + shieldPercent;
 			healthPercent /= excess;
 			shieldPercent /= excess;
+			DOTPercent    /= excess;
 		}
 
 		hp.scale.x = healthPercent;
 		shieldHP.scale.x = healthPercent + shieldPercent;
+		Dot.scale.x = Math.min(DOTPercent, shieldHP.scale.x);
+		Dot.x = shieldHP.x + shieldHP.width() - Dot.width();
 
 		if (oldHP != health || oldShield != shield || oldMax != max){
 			if (shield <= 0) {

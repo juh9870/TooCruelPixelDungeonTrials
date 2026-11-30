@@ -6,7 +6,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath 'com.android.tools.build:gradle:9.3.3'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
     }
 }
@@ -17,18 +17,19 @@ allprojects {
         appName = 'Too Cruel Pixel Dungeon: Trials'
         appPackageName = 'com.juh9870.toocruelpixeldungeontrials'
 
-        appVersionCode = 891
+        //Full releases gets +2 on version code, needed for an F-Droid quirk
+        appVersionCode = 932
         appVersionName = '0.17.3'
 
         appJavaCompatibility = JavaVersion.VERSION_11
 
-        appAndroidCompileSDK = 35   //Android 15
+        appAndroidCompileSDK = 37   //Android 16
         appAndroidMinSDK = 21       //Android 5.0
-        appAndroidTargetSDK = 35    //Android 15
+        appAndroidTargetSDK = 37    //Android 16
 
-        gdxVersion = '1.14.0'
+        gdxVersion = '1.14.2'
         gdxControllersVersion = '2.2.4'
-        robovmVersion = '2.3.24'
+        robovmVersion = '2.3.26'
     }
     version = appVersionName
 

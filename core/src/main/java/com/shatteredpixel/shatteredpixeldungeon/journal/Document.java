@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -372,6 +372,14 @@ public enum Document {
 						doc.pagesStates.put(page, pagesBundle.getInt(page));
 					}
 				}
+			}
+		}
+	}
+
+	public static void unload(){
+		for (Document doc : values()) {
+			for (String page : doc.pagesStates.keySet()){
+				doc.pagesStates.put(page, NOT_FOUND);
 			}
 		}
 	}

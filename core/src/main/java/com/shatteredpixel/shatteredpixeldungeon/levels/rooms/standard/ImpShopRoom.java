@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -154,7 +154,7 @@ public class ImpShopRoom extends ShopRoom {
 	public void onLevelLoad(Level level) {
 		super.onLevelLoad(level);
 
-		if (Imp.Quest.isCompleted() && !impSpawned){
+		if (Imp.Quest.isCompleted() && Imp.Quest.earnedShop() && !impSpawned){
 			spawnShop(level);
 		}
 	}

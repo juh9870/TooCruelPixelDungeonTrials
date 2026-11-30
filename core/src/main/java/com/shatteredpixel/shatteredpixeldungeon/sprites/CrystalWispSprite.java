@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.TextureFilm;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.utils.PointF;
 
@@ -73,6 +74,7 @@ public abstract class CrystalWispSprite extends MobSprite {
 				light.alpha(0.3f);
 				((CrystalWisp)ch).onZapComplete();
 				Beam ray = new Beam.LightRay(center(), DungeonTilemap.raisedTileCenterToWorld(cell));
+				Sample.INSTANCE.play( Assets.Sounds.RAY );
 				ray.hardlight(blood() & 0x00FFFFFF);
 				parent.add( ray );
 			}
@@ -81,7 +83,7 @@ public abstract class CrystalWispSprite extends MobSprite {
 	}
 
 	@Override
-	public synchronized void attack(int cell) {
+	public void attack(int cell) {
 		super.attack(cell);
 		parent.add(new AlphaTweener(light, 1f, 0.2f) {
 			@Override
@@ -139,11 +141,6 @@ public abstract class CrystalWispSprite extends MobSprite {
 		super.point(p);
 		baseY = y;
 		return p;
-	}
-
-	@Override
-	public void move(int from, int to) {
-		super.move(from, to);
 	}
 
 	@Override

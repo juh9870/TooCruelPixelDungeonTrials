@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,35 +21,54 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.tiles;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+
+import java.util.HashSet;
 
 public class RaisedTerrainTilemap extends DungeonTilemap {
 	
 	public RaisedTerrainTilemap() {
-		super(Dungeon.level.tilesTex());
+		super(Assets.Environment.RAISED_TERRAIN);
+		skipCells.clear();
 		map( Dungeon.level.map, Dungeon.level.width() );
 	}
-	
+
+	public static HashSet<Integer> skipCells = new HashSet<>();
+
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
 		
 		if (flat) return -1;
 
-		if (DungeonWallsTilemap.skipCells.contains(pos)){
+		if (skipCells.contains(pos)){
 			return -1;
 		}
 
+		int region = (Dungeon.depth-1)/5;
+		int regionOffset = region*8;
+
 		if (tile == Terrain.HIGH_GRASS){
-			return DungeonTileSheet.getVisualWithAlts(
-					DungeonTileSheet.HIGH_GRASS_UNDERHANG,
-					pos);
+			if (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.RAISED_HIGH_GRASS, pos) == DungeonTileSheet.RAISED_HIGH_GRASS_ALT){
+				return regionOffset + 2;
+			} else {
+				return regionOffset;
+			}
 		} else if (tile == Terrain.FURROWED_GRASS){
-			return DungeonTileSheet.getVisualWithAlts(
-					DungeonTileSheet.FURROWED_UNDERHANG,
-					pos);
+			if (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.RAISED_FURROWED_GRASS, pos) == DungeonTileSheet.RAISED_FURROWED_ALT){
+				return regionOffset + 1 + 2;
+			} else {
+				return regionOffset + 1;
+			}
+		} else if (DungeonTileSheet.doorTile(tile) && wall(pos-1) && wall(pos+1)) {
+			return regionOffset + 4;
 		}
 		
 		return -1;
+	}
+
+	private boolean wall(int cell) {
+		return DungeonTileSheet.wallStitcheable(map[cell]);
 	}
 }

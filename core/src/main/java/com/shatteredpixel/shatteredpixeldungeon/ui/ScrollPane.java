@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -158,6 +158,8 @@ public class ScrollPane extends Component {
 		return content;
 	}
 
+	//TODO might be nice to have pointer down and up here too!
+	// this would allow sub-elements to behave more like real buttons
 	public void onClick( float x, float y ) {
 	}
 

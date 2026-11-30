@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -72,7 +72,10 @@ public class Viscosity extends Glyph {
 
 			int level = Math.max( 0, this.level );
 
-			float percent = (level+1)/(float)(level+6);
+			// lvl 0 - 25%
+			// lvl 1 - 40%
+			// lvl 2 - 50%
+			float percent = (level+1)/(float)(level+4);
 			percent *= genericProcChanceMultiplier(target);
 
 			int amount;
@@ -100,7 +103,7 @@ public class Viscosity extends Glyph {
 		}
 	};
 	
-	public static class DeferedDamage extends Buff {
+	public static class DeferedDamage extends Buff implements Buff.DOTbuff {
 		
 		{
 			type = buffType.NEGATIVE;
@@ -129,6 +132,7 @@ public class Viscosity extends Glyph {
 				postpone(TICK);
 			}
 			this.damage += damage;
+			if (target != null) target.needsIncomingDOTUpdate = true;
 		}
 		
 		@Override
@@ -166,13 +170,25 @@ public class Viscosity extends Glyph {
 				detach();
 				
 			}
-			
+
+			target.needsIncomingDOTUpdate = true;
 			return true;
+		}
+
+		@Override
+		public void detach() {
+			target.needsIncomingDOTUpdate = true;
+			super.detach();
 		}
 
 		@Override
 		public String desc() {
 			return Messages.get(this, "desc", damage);
+		}
+
+		@Override
+		public int totalIncomingDMG() {
+			return damage;
 		}
 	}
 }

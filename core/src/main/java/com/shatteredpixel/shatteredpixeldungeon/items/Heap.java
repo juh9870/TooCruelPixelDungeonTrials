@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -165,9 +165,12 @@ public class Heap implements Bundlable {
 			
 		}
 
-		//lost backpack must always be on top of a heap
-		if ((item.dropsDownHeap && type != Type.FOR_SALE) || peek() instanceof LostBackpack) {
+		//certain items always go on the bottom of a heap if possible
+		if ((item.dropsDownHeap && type != Type.FOR_SALE)) {
 			items.add( item );
+		//lost backpack must always be on top of a heap
+		} else if (peek() instanceof LostBackpack){
+			items.add(1, item);
 		} else {
 			items.addFirst( item );
 		}

@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -69,14 +69,14 @@ public class KeyDisplay extends Visual {
 		super(0, 0, 0, 0);
 	}
 	
-	public void updateKeys(){
+	public synchronized void updateKeys(){
 		keys = new int[keyMap.size()+1];
 		
 		for (Notes.KeyRecord rec : Notes.getRecords(Notes.KeyRecord.class)){
 			if (rec.depth() < Dungeon.depth){
 				//only ever 1 black key
 				keys[0] = 1;
-			} else if (rec.depth() == Dungeon.depth){
+			} else if (rec.depth() == Dungeon.depth && Dungeon.branch == 0){
 				keys[keyMap.get(rec.type())] += rec.quantity();
 			}
 		}
@@ -120,7 +120,7 @@ public class KeyDisplay extends Visual {
 		script.drawQuadSet( buffer, totalKeys, 0 );
 	}
 	
-	private void updateVertices(){
+	private synchronized void updateVertices(){
 		//assumes shorter key sprite
 		int maxRows = (int)(height +1) / 5;
 		

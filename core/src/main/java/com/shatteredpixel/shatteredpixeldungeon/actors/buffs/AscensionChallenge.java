@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -404,12 +404,7 @@ public class AscensionChallenge extends Buff {
 		super.restoreFromBundle(bundle);
 		stacks = bundle.getFloat(STACKS);
 		damageInc = bundle.getFloat(DAMAGE);
-		if (bundle.contains(STACKS_LOWERED)){
-			stacksLowered = bundle.getBoolean(STACKS_LOWERED);
-		//pre-v3.1 saves
-		} else {
-			stacksLowered = true;
-		}
+		stacksLowered = bundle.getBoolean(STACKS_LOWERED);
 	}
 
 	//chars with this buff are not boosted by the ascension challenge

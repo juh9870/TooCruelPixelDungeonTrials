@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -137,8 +137,18 @@ public class BadgesGrid extends Component {
 		}
 
 		@Override
-		protected void onClick() {
+		protected void onPointerDown() {
+			icon.brightness( unlocked ? 1.5f : 0.6f );
 			Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f );
+		}
+
+		@Override
+		protected void onPointerUp() {
+			icon.brightness( unlocked ? 1f : 0.4f);
+		}
+
+		@Override
+		protected void onClick() {
 			Game.scene().addToFront( new WndBadge( badge, unlocked ) );
 		}
 

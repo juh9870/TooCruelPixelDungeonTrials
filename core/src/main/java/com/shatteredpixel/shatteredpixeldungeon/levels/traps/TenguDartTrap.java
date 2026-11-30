@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,9 +36,9 @@ public class TenguDartTrap extends PoisonDartTrap {
 	@Override
 	protected int poisonAmount() {
 		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
-			return 15; //50 damage total, equal to poison dart traps on floor 10
+			return 16; //51 damage total, equal to poison dart traps on floor 10
 		} else {
-			return 8; //17 damage total
+			return 9; //18 damage total
 		}
 	}
 	

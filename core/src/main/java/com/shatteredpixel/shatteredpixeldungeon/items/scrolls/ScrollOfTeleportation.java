@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -33,16 +33,17 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.quest.vault.treasure.VaultTreasureRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.watabou.noosa.Camera;
-import com.watabou.utils.BArray;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.tweeners.AlphaTweener;
+import com.watabou.utils.BArray;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Point;
 import com.watabou.utils.Random;
@@ -96,7 +97,8 @@ public class ScrollOfTeleportation extends Scroll {
 
 	public static boolean teleportChar( Char ch, Class source ) {
 
-		if (!(Dungeon.level instanceof RegularLevel)){
+		//in locked levels, we must do a pathfind check, so just default to non-regular level logic
+		if (!(Dungeon.level instanceof RegularLevel) || Dungeon.level.locked){
 			return teleportInNonRegularLevel( ch, false );
 		}
 
@@ -138,30 +140,38 @@ public class ScrollOfTeleportation extends Scroll {
 	}
 	
 	public static boolean teleportPreferringUnseen( Hero hero ){
-		
-		if (!(Dungeon.level instanceof RegularLevel)){
+
+		//in locked levels, we must do a pathfind check, so just default to non-regular level logic
+		if (!(Dungeon.level instanceof RegularLevel) || Dungeon.level.locked){
 			return teleportInNonRegularLevel( hero, true );
 		}
 		
 		RegularLevel level = (RegularLevel) Dungeon.level;
 		ArrayList<Integer> candidates = new ArrayList<>();
-		
+
+		//iterate though all rooms
 		for (Room r : level.rooms()){
-			if (r instanceof SpecialRoom){
-				int terr;
-				boolean locked = false;
-				for (Point p : r.getPoints()){
-					terr = level.map[level.pointToCell(p)];
-					if (terr == Terrain.LOCKED_DOOR || terr == Terrain.CRYSTAL_DOOR || terr == Terrain.BARRICADE){
-						locked = true;
-						break;
-					}
-				}
-				if (locked){
+			//special rooms have extra considerations, as we teleport to their entrance door
+			if (r instanceof SpecialRoom || r instanceof VaultTreasureRoom){
+
+				Room.Door entrance = null;
+				if (r instanceof SpecialRoom)        entrance = ((SpecialRoom) r).entrance();
+				if (r instanceof VaultTreasureRoom)  entrance = ((VaultTreasureRoom) r).entrance();
+				int doorPos = level.pointToCell(entrance);
+				int terr = level.map[doorPos];
+
+				//always skip doors that are locked/blocked
+				if (terr == Terrain.LOCKED_DOOR || terr == Terrain.CRYSTAL_DOOR || terr == Terrain.BARRICADE){
+					continue;
+				//also skip open rooms whose door is in hero FOV
+				//except rooms with a hidden door, they are always considered
+				} else if (terr != Terrain.SECRET_DOOR && hero.fieldOfView[doorPos]){
 					continue;
 				}
+
 			}
-			
+
+			//otherwise, add all unseen points as a teleport candidate
 			int cell;
 			for (Point p : r.charPlaceablePoints(level)){
 				cell = level.pointToCell(p);
@@ -172,15 +182,19 @@ public class ScrollOfTeleportation extends Scroll {
 		}
 		
 		if (candidates.isEmpty()){
+			//no unseen candidates, so revert to teleporting randomly
 			return teleportChar( hero );
 		} else {
 			int pos = Random.element(candidates);
 			boolean secretDoor = false;
 			int doorPos = -1;
-			if (level.room(pos) instanceof SpecialRoom){
-				SpecialRoom room = (SpecialRoom) level.room(pos);
-				if (room.entrance() != null){
-					doorPos = level.pointToCell(room.entrance());
+			Room room = level.room(pos);
+			if (room instanceof SpecialRoom || room instanceof VaultTreasureRoom){
+				Room.Door entrance = null;
+				if (room instanceof SpecialRoom) entrance = ((SpecialRoom) room).entrance();
+				if (room instanceof VaultTreasureRoom) entrance = ((VaultTreasureRoom) room).entrance();
+				if (entrance != null){
+					doorPos = level.pointToCell(entrance);
 					for (int i : PathFinder.NEIGHBOURS8){
 						if (!room.inside(level.cellToPoint(doorPos + i))
 								&& level.passable[doorPos + i]

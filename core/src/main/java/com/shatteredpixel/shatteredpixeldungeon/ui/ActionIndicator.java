@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -131,6 +131,16 @@ public class ActionIndicator extends Tag {
 			}
 		}
 
+	}
+
+	@Override
+	protected void onPointerDown() {
+		if (action != null && Dungeon.hero.ready) brightnessWithColor(1.5f);
+	}
+
+	@Override
+	protected void onPointerUp() {
+		if (action != null && Dungeon.hero.ready) brightnessWithColor(1f);
 	}
 
 	@Override

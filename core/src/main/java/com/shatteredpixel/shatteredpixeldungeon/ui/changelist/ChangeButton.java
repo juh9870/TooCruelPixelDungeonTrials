@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,12 +21,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui.changelist;
 
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 
 //not actually a button, but functions as one.
@@ -35,7 +35,11 @@ public class ChangeButton extends Component {
 	protected Image icon;
 	protected String title;
 	protected String[] messages;
-	
+
+	public ChangeButton(ChangeIcons icon, String title, String... message){
+		this( icon.get(), title, message );
+	}
+
 	public ChangeButton( Image icon, String title, String... messages){
 		super();
 		
@@ -48,11 +52,8 @@ public class ChangeButton extends Component {
 		layout();
 	}
 	
-	public ChangeButton(Item item, String message ){
-		this( new ItemSprite(item), item.name(), message);
-	}
-	
 	protected void onClick() {
+		Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f );
 		ChangesScene.showChangeInfo(new Image(icon), title, messages);
 	}
 	

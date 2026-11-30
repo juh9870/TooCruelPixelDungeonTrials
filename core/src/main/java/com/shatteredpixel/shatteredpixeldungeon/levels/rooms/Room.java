@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -248,7 +248,7 @@ public abstract class Room extends Rect implements Graph.Node, Bundlable {
 		return false;
 	}
 
-	//can be overriden for special merge logic between rooms
+	//can be overridden for special merge logic between rooms
 	public void merge(Level l, Room other, Rect merge, int mergeTerrain){
 		Painter.fill(l, merge, mergeTerrain);
 	}
@@ -270,7 +270,7 @@ public abstract class Room extends Rect implements Graph.Node, Bundlable {
 	public boolean connect( Room room ) {
 
 		if ((neigbours.contains(room) || addNeigbour(room))
-				&& !connected.containsKey( room ) && canConnect(room)) {
+				&& !connected.containsKey( room ) && canConnect(room) && room.canConnect(this)) {
 			connected.put( room, null );
 			room.connected.put( this, null );
 			return true;

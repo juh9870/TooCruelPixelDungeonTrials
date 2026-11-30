@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -138,8 +138,7 @@ public class TextInput extends Component {
 			});
 		}
 
-		textField.setOnscreenKeyboard(new TextField.OnscreenKeyboard() {
-			@Override
+		textField.setOnscreenKeyboard(new TextField.DefaultOnscreenKeyboard() {
 			public void show(boolean visible) {
 				Game.platform.setOnscreenKeyboardVisible(visible, multiline);
 			}
@@ -260,6 +259,7 @@ public class TextInput extends Component {
 			Game.inputHandler.removeInputProcessor(stage);
 			Game.platform.setOnscreenKeyboardVisible(false, false);
 			if (!DeviceCompat.isDesktop()) Game.platform.updateSystemUI();
+			Script.unuse();
 		}
 	}
 }

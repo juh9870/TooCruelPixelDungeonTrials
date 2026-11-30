@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -47,6 +47,17 @@ public class LootIndicator extends Tag {
 		super.createChildren();
 
 		slot = new ItemSlot() {
+
+			@Override
+			protected void onPointerDown() {
+				if (Dungeon.hero.ready) brightnessWithColor(1.5f);
+			}
+
+			@Override
+			protected void onPointerUp() {
+				if (Dungeon.hero.ready) brightnessWithColor(1f);
+			}
+
 			protected void onClick() {
 				LootIndicator.this.onClick();
 				if (Dungeon.hero.ready && Dungeon.hero.handle(Dungeon.hero.pos)){

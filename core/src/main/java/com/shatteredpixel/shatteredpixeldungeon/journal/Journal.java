@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,6 +51,15 @@ public class Journal {
 		Document.restore( bundle );
 		
 		loaded = true;
+	}
+
+	//clears all loaded data
+	public static void unload(){
+		Catalog.unload();
+		Bestiary.unload();
+		Document.unload();
+		loaded = false;
+		saveNeeded = false;
 	}
 	
 	//package-private

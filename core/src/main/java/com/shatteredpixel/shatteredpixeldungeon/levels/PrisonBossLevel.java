@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -432,6 +432,15 @@ public class PrisonBossLevel extends Level {
 				Statistics.qualifiedForBossChallengeBadge = true;
 				set(pointToCell(tenguCellDoor), Terrain.LOCKED_DOOR);
 				GameScene.updateMap(pointToCell(tenguCellDoor));
+
+				int tenguDoorPos = pointToCell(tenguCellDoor);
+				Heap h = heaps.get(tenguDoorPos);
+				if (h != null){
+					for (Item i : h.items){
+						drop(i, tenguDoorPos + width()).sprite.drop(tenguDoorPos);
+					}
+					h.destroy();
+				}
 
 				//moves intelligent allies with the hero, preferring closer pos to cell door
 				int doorPos = pointToCell(tenguCellDoor);

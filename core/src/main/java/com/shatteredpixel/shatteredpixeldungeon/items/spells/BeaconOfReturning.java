@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -197,8 +197,8 @@ public class BeaconOfReturning extends Spell {
 				return;
 			}
 
-			//cannot return to mining level
-			if (tracker.returnDepth >= 11 && tracker.returnDepth <= 14 && tracker.returnBranch == 1){
+			//cannot return to mining or vault level
+			if (tracker.returnDepth >= 11 && tracker.returnDepth <= 19 && tracker.returnBranch == 1){
 				GLog.w( Messages.get(ScrollOfTeleportation.class, "no_tele") );
 				return;
 			}
@@ -240,7 +240,11 @@ public class BeaconOfReturning extends Spell {
 	
 	@Override
 	public ItemSprite.Glowing glowing() {
-		return returnDepth != -1 ? WHITE : null;
+		if (Dungeon.hero != null  && Dungeon.hero.belongings.contains(this) && Dungeon.hero.buff(BeaconTracker.class) != null) {
+			return WHITE;
+		} else {
+			return null;
+		}
 	}
 	
 	private static final String DEPTH	= "depth";

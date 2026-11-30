@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -160,7 +160,6 @@ public class Game implements ApplicationListener {
 		}
 
 		NoosaScript.get().resetCamera();
-		NoosaScriptNoLighting.get().resetCamera();
 		Gdx.gl.glDisable(Gdx.gl.GL_SCISSOR_TEST);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
 		draw();
@@ -196,7 +195,7 @@ public class Game implements ApplicationListener {
 		}
 		
 		sceneClass = null;
-		Music.INSTANCE.stop();
+		Music.INSTANCE.reset();
 		Sample.INSTANCE.reset();
 	}
 	

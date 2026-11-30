@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2025 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -216,7 +216,7 @@ public class Tilemap extends Visual {
 			updating.setEmpty();
 		}
 
-		NoosaScript script = script();
+		NoosaScript script = NoosaScript.get();
 
 		texture.bind();
 
@@ -229,10 +229,6 @@ public class Tilemap extends Visual {
 
 		script.drawQuadSet( buffer, size, 0 );
 
-	}
-	
-	protected NoosaScript script(){
-		return NoosaScriptNoLighting.get();
 	}
 
 	@Override
