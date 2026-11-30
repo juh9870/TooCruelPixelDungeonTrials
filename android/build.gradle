@@ -74,7 +74,10 @@ dependencies {
     implementation "com.badlogicgames.gdx-controllers:gdx-controllers-android:$gdxControllersVersion"
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
+
     implementation 'com.github.RohitSurwase.UCE-Handler:uce_handler:1.4'
+    // needed pinning cuz UCE handler pulls ancient library
+    implementation 'androidx.appcompat:appcompat:1.7.1'
 }
 
 // called every time gradle gets executed, takes the native dependencies of

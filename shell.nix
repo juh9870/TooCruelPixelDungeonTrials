@@ -10,9 +10,9 @@ let
   android-sdk = android-nixpkgs.sdk (
     sdkPkgs: with sdkPkgs; [
       cmdline-tools-latest
-      build-tools-34-0-0
+      build-tools-36-0-0
       platform-tools
-      platforms-android-34
+      platforms-android-37-0
       emulator
     ]
   );
