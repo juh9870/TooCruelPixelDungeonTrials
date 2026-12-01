@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog
@@ -31,9 +32,6 @@ class TemporalWound :
 
     override fun act(): Boolean {
         target.damage(this.damage, this)
-        if (Dungeon.level.heroFOV[target.pos]) {
-            Sample.INSTANCE.play(Assets.Sounds.LIGHTNING)
-        }
         return super.act()
     }
 
@@ -41,7 +39,7 @@ class TemporalWound :
 
     override fun icon(): Int = BuffIndicator.PREPARATION
 
-    public override fun tintIcon(icon: Image) {
+    override fun tintIcon(icon: Image) {
         icon.hardlight(DAMAGE_COLOR)
     }
 
@@ -74,6 +72,6 @@ class TemporalWound :
     companion object {
         private const val DELAY = 5f
         private const val DAMAGE = "damage"
-        private val DAMAGE_COLOR = 0x79e3d2
+        private const val DAMAGE_COLOR = 0x79e3d2
     }
 }
