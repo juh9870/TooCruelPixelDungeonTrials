@@ -134,6 +134,7 @@ private fun Level.applyTerrainModifications() {
         applyDomainOfHell()
     }
 }
+
 // Apply modifiers that create or edit enemies
 @LevelCreationHooks
 private fun Level.applyEnemyModifications() {

@@ -21,8 +21,9 @@ class Pandemonium :
     Buff(),
     AttackProcBuff {
     init {
-        revivePersists = true;
+        revivePersists = true
     }
+
     private var weaponRandom =
         PityRandom(if (DeviceCompat.isDebug()) 1f else WEP_CHANCE_BASE, WEP_CHANCE_INCREMENT)
     private var wandRandom =

@@ -241,7 +241,8 @@ enum class Modifier(
         tags = arrayOf(Tag.ENEMY, Tag.COMBAT, Tag.EXTREME),
     ),
     BLESSING_FOR_THE_WORTHY(97, tags = arrayOf(Tag.POSITIVE, Tag.BOSS)),
-    // Next ID: 97
+    TIMELESS_BODY(id = 98, tags = arrayOf(Tag.COMBAT, Tag.NEW_STUFF)),
+    // Next ID: 99
     ;
 
     val tags = Tag.process(dependencies.isNotEmpty(), tags)
@@ -310,6 +311,7 @@ enum class Modifier(
 
             addConflict(ABANDONED_SHIP, HORDE)
             addConflict(INFERTILITY, REPOPULATION)
+            addConflict(BLOODBAG, TIMELESS_BODY)
         }
 
         fun fromVanilla(challengeId: Int): Modifier =

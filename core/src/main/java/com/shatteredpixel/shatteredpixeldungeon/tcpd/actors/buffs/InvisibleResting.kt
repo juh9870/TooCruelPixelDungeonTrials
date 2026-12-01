@@ -12,6 +12,7 @@ class InvisibleResting : Buff() {
     init {
         revivePersists = true
     }
+
     override fun act(): Boolean {
         val t = target
         val sleeping =

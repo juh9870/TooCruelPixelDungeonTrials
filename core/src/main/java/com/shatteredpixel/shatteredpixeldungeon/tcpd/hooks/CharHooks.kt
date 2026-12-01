@@ -19,6 +19,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Viscosity
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.CursedWand
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave
@@ -57,6 +58,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.Resizing
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.RevengeFury
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.RevengeRage
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.TargetedResistance
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.TemporalWound
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.TimescaleBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.bombermobBomb
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.destroyWall
@@ -155,6 +157,10 @@ fun Char.beforeDamageShieldedHook(
         return dmg
     }
     if (CrystalShield.blockIncomingDamage(this, dmg)) {
+        return -1
+    }
+    if (Modifier.TIMELESS_BODY.active() && src !is TemporalWound && src !is Viscosity.DeferedDamage) {
+        Buff.append(this, TemporalWound::class.java).setAndDelay(dmg)
         return -1
     }
     if (this is Hero && Modifier.BLOODBAG.active() && src !is Bleeding) {
