@@ -1,6 +1,6 @@
 {
     "name": "Normal",
-    "version": 1,
+    "version": 2,
     "trials": [
         {
             "name": "Tier List",
@@ -47,6 +47,10 @@
         {
             "name": "Unarmored Statue",
             "modifiers": "NfP9k6t"
+        },
+        {
+            "name": "Timeless Wealth",
+            "modifiers": "1111jppnQqYwf1h"
         }
     ]
 }
