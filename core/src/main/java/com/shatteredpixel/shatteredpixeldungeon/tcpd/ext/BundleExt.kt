@@ -13,9 +13,9 @@ fun tryBundleFromString(data: String): Bundle? =
         null
     }
 
-fun Bundle.put(
+fun <T : Enum<*>> Bundle.putEnumArray(
     key: String,
-    values: Array<Enum<*>>,
+    values: Array<T>,
 ) {
     val names = values.map { it.name }.toTypedArray()
     put(key, names)

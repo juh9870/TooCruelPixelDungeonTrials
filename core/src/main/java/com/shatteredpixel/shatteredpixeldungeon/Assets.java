@@ -26,17 +26,21 @@ public class Assets {
 	public static class TCPD {
 
 		public static class Interfaces {
-			public static final String BANNER   = "interfaces/banner_TCPD.png";
-			public static final String BANNER_GLOW   = "interfaces/banner_TCPD_glow.png";
+			public static final String BANNER       = "interfaces/banner_TCPD.png";
+			public static final String BANNER_GLOW  = "interfaces/banner_TCPD_glow.png";
 		}
 
 		public static class Messages {
-			public static final String TCPD  = "messages/tcpd/tcpd";
+			public static final String TCPD = "messages/tcpd/tcpd";
 		}
 
 		public static class Trials {
-			public static final String BASEPATH  = "trials/";
+			public static final String BASEPATH = "trials/";
 		}
+
+        public static class Sprites {
+            public static final String ITEMS = "sprites/items_TCPD.png";
+        }
 	}
 
 	public static class Effects {
@@ -82,7 +86,7 @@ public class Assets {
 		public static final String CITY_BOSS        = "environment/custom_tiles/city_boss.png";
 		public static final String HALLS_SP         = "environment/custom_tiles/halls_special.png";
 	}
-	
+
 	//TODO include other font assets here? Some are platform specific though...
 	public static class Fonts {
 		public static final String PIXELFONT= "fonts/pixel_font.png";

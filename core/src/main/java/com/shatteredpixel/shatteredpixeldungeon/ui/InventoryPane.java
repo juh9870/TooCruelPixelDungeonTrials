@@ -38,6 +38,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ui.TCPDCurrenciesWidget;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
@@ -77,6 +78,8 @@ public class InventoryPane extends Component {
 	private Image energy;
 	private BitmapText energyTxt;
 	private RenderedTextBlock promptTxt;
+
+    private TCPDCurrenciesWidget tcpdCurrencies;
 
 	private ArrayList<BagButton> bags;
 
@@ -175,6 +178,9 @@ public class InventoryPane extends Component {
 		promptTxt.hardlight(Window.TITLE_COLOR);
 		add(promptTxt);
 
+        tcpdCurrencies = new TCPDCurrenciesWidget(false);
+        add(tcpdCurrencies);
+
 		bagItems = new ArrayList<>();
 		for (int i = 0; i < 20; i++){
 			InventorySlot btn = new InventoryPaneSlot(null);
@@ -239,6 +245,8 @@ public class InventoryPane extends Component {
 		energy.x = energyTxt.x + energyTxt.width() + 1;
 		energy.y = energyTxt.y;
 
+        tcpdCurrencies.updateInfo(goldTxt.x, goldTxt.y);
+
 		for (BagButton b : bags){
 			b.setRect(left, y + 14, SLOT_WIDTH, 14);
 			left = b.right()+1;
@@ -272,6 +280,8 @@ public class InventoryPane extends Component {
 		goldTxt.alpha(value);
 		energy.alpha(value);
 		energyTxt.alpha(value);
+
+        tcpdCurrencies.alpha(value);
 
 		for (BagButton bag : bags){
 			bag.alpha( value );
@@ -338,12 +348,17 @@ public class InventoryPane extends Component {
 			energyTxt.text(Integer.toString(Dungeon.energy));
 			energyTxt.measure();
 			energyTxt.visible = energy.visible = Dungeon.energy > 0;
+
+            tcpdCurrencies.updateInfo(goldTxt.x, goldTxt.y);
+            goldTxt.visible = gold.visible = energyTxt.visible = energy.visible = false; // disable base game widgets
 		} else {
 			promptTxt.text(selector.textPrompt());
 			promptTxt.visible = true;
 
 			goldTxt.visible = gold.visible = false;
 			energyTxt.visible = energy.visible = false;
+
+            tcpdCurrencies.visible = false;
 		}
 
 		ArrayList<Bag> inventBags = stuff.getBags();

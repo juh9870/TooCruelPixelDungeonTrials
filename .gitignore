@@ -25,3 +25,5 @@ local.properties
 .directory
 .envrc
 .kotlin
+
+desktop/hs_err_*

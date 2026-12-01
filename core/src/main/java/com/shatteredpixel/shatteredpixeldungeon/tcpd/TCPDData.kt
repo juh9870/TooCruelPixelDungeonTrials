@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.tcpd
 
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currencies
 import com.watabou.utils.Bundlable
 import com.watabou.utils.Bundle
 
@@ -9,6 +10,8 @@ class TCPDData(
 ) : Bundlable {
     var modifiers: Modifiers
     var trial: Trial? = null
+
+    var currencies: Currencies = Currencies()
 
     constructor() : this(Trial.CUSTOM)
 
@@ -21,6 +24,7 @@ class TCPDData(
         TCPDGameInfoData().also {
             it.modifiers = modifiers
             it.trials = trial
+            it.currencies = currencies
         }
 
     fun restoreFromInfoData(data: TCPDGameInfoData) {
@@ -35,22 +39,29 @@ class TCPDData(
         if (bundle.contains(TRIAL)) {
             trial = bundle.get(TRIAL) as Trial
         }
+        if (bundle.contains(CURRENCIES)) {
+            currencies = bundle.get(CURRENCIES) as Currencies
+        }
     }
 
     override fun storeInBundle(bundle: Bundle) {
         bundle.put(MODIFIERS, modifiers)
         trial?.let { bundle.put(TRIAL, it) }
+        bundle.put(CURRENCIES, currencies)
     }
 
     companion object {
         const val MODIFIERS = "modifiers"
         const val TRIAL = "trial"
+        const val CURRENCIES = "currencies"
     }
 }
 
 class TCPDGameInfoData : Bundlable {
     lateinit var modifiers: Modifiers
     var trials: Trial? = null
+
+    var currencies: Currencies = Currencies()
 
     fun modifiersBtnString(): String = trials?.name ?: Messages.get(Trials::class.java, "custom")
 
@@ -61,15 +72,20 @@ class TCPDGameInfoData : Bundlable {
         if (bundle.contains(TRIAL)) {
             trials = bundle.get(TRIAL) as Trial
         }
+        if (bundle.contains(CURRENCIES)) {
+            currencies = bundle.get(CURRENCIES) as Currencies
+        }
     }
 
     override fun storeInBundle(bundle: Bundle) {
         bundle.put(MODIFIERS, modifiers)
         trials?.let { bundle.put(TRIAL, it) }
+        bundle.put(CURRENCIES, currencies)
     }
 
     companion object {
         const val MODIFIERS = "modifiers"
         const val TRIAL = "trial"
+        const val CURRENCIES = "currencies"
     }
 }

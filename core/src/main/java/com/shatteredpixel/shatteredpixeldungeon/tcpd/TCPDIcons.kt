@@ -22,6 +22,8 @@ enum class TCPDIcons {
     EYE_OPEN,
     EYE_CLOSED,
 
+    BLACKJACK_TOKEN,
+
     GOLDEN_RING,
     RANKINGS_DULL,
 
@@ -91,6 +93,9 @@ enum class TCPDIcons {
 
                 EYE_CLOSED ->
                     icon.frame(icon.texture.uvRect(106f, 0f, 113f, 7f))
+
+                BLACKJACK_TOKEN ->
+                    icon.frame(icon.texture.uvRect(99f, 7f, 106f, 14f))
 
                 CHALLENGE_DULL ->
                     icon.frame(icon.texture.uvRect(0f, 23f, 14f, 35f))

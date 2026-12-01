@@ -36,6 +36,8 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currency;
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ui.TCPDCurrenciesWidget;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.InventorySlot;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
@@ -176,7 +178,15 @@ public class WndBag extends WndTabbed {
 	protected void placeTitle( Bag bag, int width ){
 
 		float titleWidth;
-		if (Dungeon.energy == 0) {
+        if (Currency.Companion.visibleCount() > 1) {
+            TCPDCurrenciesWidget currs = new TCPDCurrenciesWidget(true);
+            currs.updateInfo(0, 0);
+            currs.setPos(width - currs.width(), (TITLE_HEIGHT - currs.height()) / 2f);
+            PixelScene.align(currs);
+            add(currs);
+
+            titleWidth = currs.width();
+        } else if (Dungeon.energy == 0) {
 			ItemSprite gold = new ItemSprite(ItemSpriteSheet.GOLD, null);
 			gold.x = width - gold.width();
 			gold.y = (TITLE_HEIGHT - gold.height()) / 2f;

@@ -4,7 +4,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets
 import com.shatteredpixel.shatteredpixeldungeon.Chrome
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene
 import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.TCPDIcons
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.margins
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Margins
@@ -12,6 +11,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Pos2
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Rect
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Vec2
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.layout.UiId
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.TCPDItemSpriteSheet
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.LRUCache
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock
@@ -441,13 +441,9 @@ sealed interface TextureDescriptor {
             is TCPDIcon -> TCPDIcons.get(icon)
             is HeroClass -> HeroSprite.avatar(heroClass, armorTier)
             is ItemSprite ->
-                Image(Assets.Sprites.ITEMS).also {
-                    it.frame(
-                        ItemSpriteSheet.film.get(
-                            item,
-                        ),
-                    )
-                }
+                TCPDItemSpriteSheet.getImage(
+                    item,
+                )
 
             is SpellSprite ->
                 Image(Assets.Effects.SPELL_ICONS).also {
