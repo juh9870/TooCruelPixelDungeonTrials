@@ -61,20 +61,13 @@ class BlackjackKeeper : NPC() {
         if (c !== Dungeon.hero) {
             return true
         }
+        if (Dungeon.level.locked) {
+            yell(Messages.get(this, "locked"))
+            return true
+        }
         when (val lvl = Dungeon.level) {
-            is BlackjackShopLevel -> {
-                lvl.exitShop()
-            }
-
-            else if (Dungeon.level.locked) -> {
-                yell(Messages.get(this, "locked"))
-                return true
-            }
-
-            else -> {
-                Buff.affect(Dungeon.hero, LockedFloor::class.java).removeTime(1000f)
-                BlackjackShopLevel.enter(heldItems)
-            }
+            is BlackjackShopLevel -> lvl.exitShop()
+            else -> BlackjackShopLevel.enter(heldItems)
         }
         return false
     }

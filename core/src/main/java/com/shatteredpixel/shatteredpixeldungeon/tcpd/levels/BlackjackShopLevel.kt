@@ -18,7 +18,6 @@ class BlackjackShopLevel : Level() {
 
     init {
         viewDistance = 16
-        locked = true
     }
 
     override fun tilesTex(): String =
