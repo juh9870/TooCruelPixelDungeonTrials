@@ -21,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.ExterminationI
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.findBlob
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.transformItems
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.transformItems
+import com.watabou.utils.BArray
 import com.watabou.utils.PathFinder
 import com.watabou.utils.Random
 import com.watabou.utils.Reflection
@@ -73,6 +74,11 @@ fun Level.isDoor(cell: Int): Boolean {
         terrain == Terrain.SECRET_DOOR ||
         terrain == Terrain.CRYSTAL_DOOR
 }
+
+fun Level.xyToCell(
+    x: Int,
+    y: Int,
+): Int = x + y * width()
 
 /**
  * Applies transformation to all items in the level according to callback
@@ -208,6 +214,14 @@ private val cavesTrapChances by lazy { getTrapData(CavesLevel()) }
 private val cityTrapChances by lazy { getTrapData(CityLevel()) }
 private val hallsTrapChances by lazy { getTrapData(HallsLevel()) }
 
-fun isLevelBossOrSpecial(): Boolean = Dungeon.bossLevel() || Dungeon.depth == 26 || Dungeon.branch == 1
+fun isLevelBossOrSpecial(): Boolean = Dungeon.bossLevel() || Dungeon.depth == 26 || Dungeon.branch != 0
 
 fun Level.isItemProtectedFromModifiers(item: Item): Boolean = item is Key
+
+fun Level.getPassableOrAvoidButNotPit(): BooleanArray {
+    val technicallyPassable = BArray.not(pit, null)
+    BArray.and(avoid, technicallyPassable, technicallyPassable)
+    BArray.or(passable, technicallyPassable, technicallyPassable)
+    PathFinder.buildDistanceMap(getTransition(null).cell(), technicallyPassable)
+    return technicallyPassable
+}

@@ -40,6 +40,7 @@ public class Assets {
 
         public static class Sprites {
             public static final String ITEMS = "sprites/items_TCPD.png";
+            public static final String BJ_KEEPER = "sprites/blackjackkeeper.png";
         }
 
         public static class Effects {

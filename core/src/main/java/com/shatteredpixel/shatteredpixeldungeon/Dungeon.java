@@ -385,7 +385,8 @@ public class Dungeon {
 					level = new DeadEndLevel();
 			}
 		} else {
-			level = new DeadEndLevel();
+            level = DungeonHooksKt.newLevel();
+            if(level == null) level = new DeadEndLevel();
 		}
 
 		//dead end levels get cleared, don't count as generated

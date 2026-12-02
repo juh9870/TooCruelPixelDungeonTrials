@@ -9,6 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.GatewayTrap
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.GrimTrap
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.ExterminationItemLock
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.findBlob
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.getPassableOrAvoidButNotPit
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isLevelBossOrSpecial
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.LevelCreationHooks
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.reportRecoverableError
@@ -27,9 +28,7 @@ fun Level.applyOverTheEdge() {
 
     val entrance = getTransition(LevelTransition.Type.REGULAR_ENTRANCE).cell()
 
-    val technicallyPassable = BArray.not(pit, null)
-    BArray.and(avoid, technicallyPassable, technicallyPassable)
-    BArray.or(passable, technicallyPassable, technicallyPassable)
+    val technicallyPassable = getPassableOrAvoidButNotPit()
 
     for (i in width() until length() - width()) {
         if (canCellBeVoid(i)) {

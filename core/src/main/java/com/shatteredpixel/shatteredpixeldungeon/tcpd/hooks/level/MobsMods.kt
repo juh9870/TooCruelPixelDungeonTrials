@@ -10,9 +10,9 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.ExterminationI
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.findBlob
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.DelayedBeckon
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.Exterminating
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.getPassableOrAvoidButNotPit
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isLevelBossOrSpecial
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.LevelCreationHooks
-import com.watabou.utils.BArray
 import com.watabou.utils.PathFinder
 import com.watabou.utils.Random
 
@@ -25,7 +25,7 @@ fun Level.applyExtermination() {
 
     PathFinder.buildDistanceMap(
         getTransition(null).cell(),
-        BArray.or(passable, avoid, null),
+        getPassableOrAvoidButNotPit(),
     )
 
     if (Modifier.POSTPAID_LOOT.active()) {

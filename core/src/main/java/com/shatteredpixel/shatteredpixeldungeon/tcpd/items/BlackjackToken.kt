@@ -22,6 +22,8 @@ class BlackjackToken() : CurrencyItem() {
 
     override fun currency(): Currency = Currency.BLACKJACK_TOKENS
 
+    override fun value(): Int = quantity
+
     companion object {
         fun amountForItem(item: Item): Int {
             if (item.value() == 0) return 0

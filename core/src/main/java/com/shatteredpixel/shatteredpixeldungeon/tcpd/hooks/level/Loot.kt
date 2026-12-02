@@ -17,9 +17,11 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level.set
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.ProtectedGoodsTracker
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.npcs.BlackjackKeeper
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.curseIfAllowed
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.defaultNItems
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.furrowCell
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.getPassableOrAvoidButNotPit
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.isLevelBossOrSpecial
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.transformItems
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.LevelCreationHooks
@@ -27,7 +29,9 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.headStartRequiredPoS
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.headStartRequiredSoU
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.BlackjackToken
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.IOU
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog
+import com.watabou.utils.BArray
 import com.watabou.utils.PathFinder
 import com.watabou.utils.Random
 
@@ -76,20 +80,77 @@ fun Level.applySecondTry() {
 
 @LevelCreationHooks
 fun Level.applyBlackjack() {
-    if (isLevelBossOrSpecial()) return
+    if (this is BlackjackShopLevel) return
+    val keeper = BlackjackKeeper()
 
     transformItems {
-        if (it is Key) {
-            it
+        val amount = BlackjackToken.amountForItem(it)
+        if (amount > 0) {
+            keeper.heldItems.add(it)
+            BlackjackToken(amount)
         } else {
-            val amount = BlackjackToken.amountForItem(it)
-            if (amount > 0) {
-                BlackjackToken(amount)
-            } else {
-                it
-            }
+            it
         }
     }
+
+    val traversable = getPassableOrAvoidButNotPit()
+    val entrance = getTransition(null).cell()
+    PathFinder.buildDistanceMap(entrance, traversable)
+    val distanceMap = PathFinder.distance.copyOf()
+
+    val cell = randomRespawnCell(keeper)
+
+    if (cell >= 0 && distanceMap[cell] != Int.MAX_VALUE && heaps.get(cell) == null) {
+        keeper.pos = cell
+    } else {
+        val highPriority = mutableListOf<Int>()
+        val lowPriority = mutableListOf<Int>()
+
+        // mark off mobs positions and transitions as forbidden
+        for (mob in mobs) {
+            traversable[mob.pos] = false
+        }
+        for (transition in transitions) {
+            traversable[transition.cell()] = false
+            for (p in transition.points) {
+                traversable[pointToCell(p)] = false
+            }
+        }
+
+        // avoid placing on heaps or traps
+        val avoidCells = BooleanArray(length())
+        for (entry in heaps) {
+            avoidCells[entry.key] = true
+        }
+        for (entry in traps) {
+            avoidCells[entry.key] = true
+        }
+        for (pos in distanceMap.indices) {
+            if (distanceMap[pos] == Int.MAX_VALUE || !traversable[cell]) continue
+
+            // avoid placing too close to the entrance or in enclosed spaces
+            if (distance(entrance, pos) > 6 && !avoidCells[pos] && openSpace[pos] && passable[pos]) {
+                highPriority.add(cell)
+            } else if (highPriority.isEmpty()) {
+                lowPriority.add(cell)
+            }
+        }
+
+        if (highPriority.isNotEmpty()) {
+            // try to place far away
+            keeper.pos = Random.element(highPriority)
+        } else if (lowPriority.isNotEmpty()) {
+            // try to place anywhere close
+            keeper.pos = Random.element(lowPriority)
+        } else {
+            // no place found at all?! Fallback to near the entrance
+            keeper.pos = entrance + PathFinder.NEIGHBOURS8[Random.Int(8)]
+        }
+    }
+
+    mobs.add(keeper)
+    map[keeper.pos] = Terrain.PEDESTAL
+    losBlocking[keeper.pos] = false
 }
 
 @LevelCreationHooks
@@ -155,6 +216,7 @@ fun Level.applyProtectedGoods() {
 
 @LevelCreationHooks
 fun Level.applyLootParadise() {
+    if (this is BlackjackShopLevel) return
     val validCells = mutableListOf<Int>()
     for (i in 0 until length()) {
         if (!solid[i] && !pit[i]) {
