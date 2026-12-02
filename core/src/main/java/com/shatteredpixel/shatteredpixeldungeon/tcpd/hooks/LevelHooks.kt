@@ -21,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.Exterminating
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.MindVisionExtBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.furrowCell
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyBlackjack
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyBoxed
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyCursed
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyDomainOfHell
@@ -109,6 +110,9 @@ private fun Level.applyItemModifications() {
     }
     if (Modifier.PROTECTED_GOODS.active()) {
         applyProtectedGoods()
+    }
+    if (Modifier.BLACKJACK.active()) {
+        applyBlackjack()
     }
 }
 

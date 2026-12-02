@@ -9,7 +9,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.TCPDIcons
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.effects.TCPDFloatingText
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window
 import com.watabou.noosa.Image
@@ -28,32 +30,49 @@ enum class Currency {
 
         override fun hardlightColor(): Int = Window.TITLE_COLOR
 
+        override fun textIcon(): Int = FloatingText.GOLD
+
         override fun amount(): Int = Dungeon.gold
 
         override fun setAmount(amount: Int) {
             Dungeon.gold = amount
         }
+
+        override fun itemValue(item: Item): Int = item.value()
     },
     ENERGY {
         override fun iconSmall(): Image = Icons.get(Icons.ENERGY_SML)
 
         override fun hardlightColor(): Int = 0x44CCFF
 
+        override fun textIcon(): Int = FloatingText.ENERGY
+
         override fun amount(): Int = Dungeon.energy
 
         override fun setAmount(amount: Int) {
             Dungeon.energy = amount
         }
+
+        override fun itemValue(item: Item): Int = item.energyVal()
     },
     BLACKJACK_TOKENS {
+        override fun visible(): Boolean = Modifier.BLACKJACK.active()
+
         override fun iconSmall(): Image = TCPDIcons.get(TCPDIcons.BLACKJACK_TOKEN)
 
-        override fun hardlightColor(): Int = 0x6f38a7
+        override fun hardlightColor(): Int = 0x3D993D
+
+        override fun textIcon(): Int = TCPDFloatingText.BLACKJACK_TOKEN
 
         override fun amount(): Int = Dungeon.tcpdData.currencies.blackjackTokens
 
         override fun setAmount(amount: Int) {
             Dungeon.tcpdData.currencies.blackjackTokens = amount
+        }
+
+        override fun itemValue(item: Item): Int {
+            // same as gold
+            return item.value()
         }
     }, ;
 
@@ -61,9 +80,13 @@ enum class Currency {
 
     abstract fun hardlightColor(): Int
 
+    abstract fun textIcon(): Int
+
     abstract fun amount(): Int
 
     abstract fun setAmount(amount: Int)
+
+    abstract fun itemValue(item: Item): Int
 
     open fun visible(): Boolean = amount() > 0
 
@@ -116,13 +139,17 @@ abstract class CurrencyItem : Item() {
         val cur = currency()
         cur.add(quantity)
         GameScene.pickUp(this, pos)
-        hero.sprite.showStatusWithIcon(CharSprite.NEUTRAL, quantity.toString(), FloatingText.GOLD)
+        hero.sprite.showStatusWithIcon(CharSprite.NEUTRAL, quantity.toString(), cur.textIcon())
         hero.spendAndNext(pickupDelay())
 
-        Sample.INSTANCE.play(Assets.Sounds.GOLD, 1f, 1f, Random.Float(0.9f, 1.1f))
+        playPickupSound()
         updateQuickslot()
 
         return true
+    }
+
+    open fun playPickupSound() {
+        Sample.INSTANCE.play(Assets.Sounds.GOLD, 1f, 1f, Random.Float(0.9f, 1.1f))
     }
 
     override fun isUpgradable(): Boolean = false

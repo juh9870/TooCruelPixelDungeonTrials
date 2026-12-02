@@ -50,6 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Scimitar;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.effects.TCPDFloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.watabou.noosa.Camera;
@@ -225,13 +226,17 @@ public class FloatingText extends RenderedTextBlock {
 		hardlight( color );
 
 		if (iconIdx != NO_ICON){
-			icon = new Image( Assets.Effects.TEXT_ICONS);
-			icon.frame(iconFilm.get(iconIdx));
-			add(icon);
-			iconLeft = left;
-			if (iconLeft){
-				align(RIGHT_ALIGN);
-			}
+            if (iconIdx >= TCPDFloatingText.CUTOFF) {
+                icon = TCPDFloatingText.Companion.getImage(iconIdx);
+            } else {
+                icon = new Image(Assets.Effects.TEXT_ICONS);
+                icon.frame(iconFilm.get(iconIdx));
+            }
+            add(icon);
+            iconLeft = left;
+            if (iconLeft) {
+                align(RIGHT_ALIGN);
+            }
 		} else {
 			icon = null;
 		}

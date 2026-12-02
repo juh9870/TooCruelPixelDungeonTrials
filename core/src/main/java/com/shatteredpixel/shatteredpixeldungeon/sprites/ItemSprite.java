@@ -71,6 +71,8 @@ public class ItemSprite extends MovieClip {
 	protected float shadowWidth     = 1f;
 	protected float shadowHeight    = 0.25f;
 	protected float shadowOffset    = 0.5f;
+
+    private boolean usesCustomTexture = false;
 	
 	public ItemSprite() {
 		this( ItemSpriteSheet.SOMETHING, null );
@@ -248,6 +250,11 @@ public class ItemSprite extends MovieClip {
         if (image >= TCPDItemSpriteSheet.CUTOFF_POINT) {
             film = TCPDItemSpriteSheet.Companion.getFilm();
             image -= TCPDItemSpriteSheet.CUTOFF_POINT;
+            this.texture(Assets.TCPD.Sprites.ITEMS);
+            usesCustomTexture = true;
+        } else if(usesCustomTexture) {
+            this.texture(Assets.Sprites.ITEMS);
+            usesCustomTexture = false;
         }
 
 		frame( film.get( image ));

@@ -41,6 +41,10 @@ public class Assets {
         public static class Sprites {
             public static final String ITEMS = "sprites/items_TCPD.png";
         }
+
+        public static class Effects {
+            public static final String TEXT_ICONS   = "effects/text_icons_TCPD.png";
+        }
 	}
 
 	public static class Effects {

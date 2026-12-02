@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.transformItems
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.LevelCreationHooks
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.headStartRequiredPoS
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.headStartRequiredSoU
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.BlackjackToken
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.IOU
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog
 import com.watabou.utils.PathFinder
@@ -69,6 +70,24 @@ fun Level.applySecondTry() {
     for (blob in blobs.values) {
         if (blob is WellWater) {
             blob.fullyClear(this)
+        }
+    }
+}
+
+@LevelCreationHooks
+fun Level.applyBlackjack() {
+    if (isLevelBossOrSpecial()) return
+
+    transformItems {
+        if (it is Key) {
+            it
+        } else {
+            val amount = BlackjackToken.amountForItem(it)
+            if (amount > 0) {
+                BlackjackToken(amount)
+            } else {
+                it
+            }
         }
     }
 }
