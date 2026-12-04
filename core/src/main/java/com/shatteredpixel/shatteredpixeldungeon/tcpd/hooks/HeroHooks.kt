@@ -23,6 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.Arrowhead
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTracker
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlessingWorthyBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BossRush
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BrimstoneNeutralizer
@@ -111,6 +112,9 @@ fun Hero.heroLiveHook() {
     }
     if (Modifier.BLESSING_FOR_THE_WORTHY.active()) {
         Buff.affect(this, BlessingWorthyBuff::class.java)
+    }
+    if (Modifier.BLACKJACK.active()) {
+        Buff.affect(this, BlackjackTracker::class.java)
     }
 }
 

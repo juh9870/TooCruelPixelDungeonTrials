@@ -7,8 +7,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.furrowCell
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.mimicsEncaseHeap
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.BlackjackToken
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.filterMapInPlace
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.mapInPlace
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.weightedPair
 import com.watabou.utils.BArray
 import com.watabou.utils.Bundle
@@ -33,6 +37,20 @@ class ProtectedGoodsTracker :
     override fun attachTo(target: Char?): Boolean = super.attachTo(target).also { if (it) diactivate() }
 
     override fun act(): Boolean {
+        if (items.isNotEmpty()) {
+            if (Modifier.BLACKJACK.active()) {
+                affect(Dungeon.hero, BlackjackTracker::class.java).summonKeeper(items)
+                items.filterMapInPlace {
+                    val value = BlackjackToken.amountForItem(it)
+                    if (value > 0) {
+                        BlackjackToken(value)
+                    } else {
+                        null
+                    }
+                }
+            }
+        }
+
         if (items.isEmpty()) {
             diactivate()
             return true

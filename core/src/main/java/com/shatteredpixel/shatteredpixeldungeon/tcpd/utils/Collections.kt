@@ -15,6 +15,12 @@ fun <T> MutableList<T?>.compactNotNull() {
     }
 }
 
+inline fun <T> MutableList<T>.mapInPlace(crossinline cb: (T) -> T) {
+    for (i in indices) {
+        this[i] = cb(this[i])
+    }
+}
+
 inline fun <T> MutableList<T>.filterMapInPlace(crossinline cb: (T) -> T?) {
     var shift = 0
     for (i in indices) {

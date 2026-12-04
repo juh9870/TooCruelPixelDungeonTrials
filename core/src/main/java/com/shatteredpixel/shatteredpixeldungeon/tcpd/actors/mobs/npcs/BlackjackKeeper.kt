@@ -3,13 +3,14 @@ package com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.npcs
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
-import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTracker
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SwitchLevelBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.BlackjackKeeperSprite
 import com.watabou.utils.Bundle
@@ -28,13 +29,19 @@ class BlackjackKeeper : NPC() {
         sprite.turnTo(pos, Dungeon.hero.pos)
         throwItems()
 
-        if (!seenHero && Dungeon.level.heroFOV[pos] && Dungeon.level is BlackjackShopLevel) {
-            yell(Messages.get(this, "welcome"))
+        if (!seenHero && Dungeon.level.heroFOV[pos]) {
+            if (Dungeon.level !is BlackjackShopLevel) {
+                yell(Messages.get(this, "greeting"))
+            }
             seenHero = true
         }
 
         spend(TICK)
         return super.act()
+    }
+
+    fun sayWelcome() {
+        yell(Messages.get(this, "greeting"))
     }
 
     override fun defenseSkill(enemy: Char?): Int = INFINITE_EVASION
@@ -49,10 +56,13 @@ class BlackjackKeeper : NPC() {
     override fun add(buff: Buff): Boolean = false
 
     fun flee() {
+        if (Dungeon.level is BlackjackShopLevel) return
         destroy()
 
-        sprite.killAndErase()
-        CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6)
+        sprite?.killAndErase()
+        if (GameScene.emitter() != null) {
+            CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6)
+        }
     }
 
     override fun reset(): Boolean = true
@@ -66,8 +76,14 @@ class BlackjackKeeper : NPC() {
             return true
         }
         when (val lvl = Dungeon.level) {
-            is BlackjackShopLevel -> lvl.exitShop()
-            else -> BlackjackShopLevel.enter(heldItems)
+            is BlackjackShopLevel -> {
+                Buff.affect(Dungeon.hero, BlackjackTracker::class.java).leaveShop()
+                lvl.exitShop()
+            }
+            else -> {
+                Buff.affect(Dungeon.hero, BlackjackTracker::class.java).enterShop()
+                BlackjackShopLevel.enter(heldItems)
+            }
         }
         return false
     }
@@ -89,5 +105,20 @@ class BlackjackKeeper : NPC() {
 
     companion object {
         private const val HELD_ITEMS = "held_items"
+
+        fun appear(
+            pos: Int,
+            items: List<Item>,
+        ) {
+            if (Dungeon.level is BlackjackShopLevel) return
+
+            GameScene.add(
+                BlackjackKeeper().also {
+                    it.pos = pos
+                    it.heldItems.addAll(items)
+                },
+            )
+            CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6)
+        }
     }
 }

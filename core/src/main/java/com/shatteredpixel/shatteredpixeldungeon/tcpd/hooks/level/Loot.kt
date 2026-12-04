@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level.set
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTracker
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.ProtectedGoodsTracker
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.npcs.BlackjackKeeper
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.curseIfAllowed
@@ -148,9 +149,13 @@ fun Level.applyBlackjack() {
         }
     }
 
-    mobs.add(keeper)
-    map[keeper.pos] = Terrain.PEDESTAL
-    losBlocking[keeper.pos] = false
+    if (Dungeon.bossLevel() && Modifier.PROTECTED_GOODS.active()) {
+        Buff.affect(Dungeon.hero, BlackjackTracker::class.java).addItemsToNextSummon(keeper.heldItems)
+    } else {
+        mobs.add(keeper)
+        map[keeper.pos] = Terrain.PEDESTAL
+        losBlocking[keeper.pos] = false
+    }
 }
 
 @LevelCreationHooks
