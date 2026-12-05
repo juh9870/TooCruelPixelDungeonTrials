@@ -29,10 +29,10 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.LevelCreationHooks
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.headStartRequiredPoS
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.headStartRequiredSoU
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.BlackjackToken
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currency
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.IOU
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog
-import com.watabou.utils.BArray
 import com.watabou.utils.PathFinder
 import com.watabou.utils.Random
 
@@ -86,8 +86,9 @@ fun Level.applyBlackjack() {
 
     Random.pushGenerator(Random.Long())
 
+    val giveFullAmount = Modifier.BOSS_RUSH.active() && Dungeon.depth == 1
     transformItems {
-        val amount = BlackjackToken.amountForItem(it)
+        val amount = if (giveFullAmount) Currency.BLACKJACK_TOKENS.itemValue(it) else BlackjackToken.amountForItem(it)
         if (amount > 0) {
             keeper.heldItems.add(it)
             BlackjackToken(amount)
