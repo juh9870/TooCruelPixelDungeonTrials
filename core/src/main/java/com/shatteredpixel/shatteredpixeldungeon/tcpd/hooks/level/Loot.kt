@@ -84,6 +84,8 @@ fun Level.applyBlackjack() {
     if (this is BlackjackShopLevel) return
     val keeper = BlackjackKeeper()
 
+    Random.pushGenerator(Random.Long())
+
     transformItems {
         val amount = BlackjackToken.amountForItem(it)
         if (amount > 0) {
@@ -149,6 +151,8 @@ fun Level.applyBlackjack() {
         }
     }
 
+    keeper.generateExtraLoot()
+
     if (Dungeon.bossLevel() && Modifier.PROTECTED_GOODS.active()) {
         Buff.affect(Dungeon.hero, BlackjackTracker::class.java).addItemsToNextSummon(keeper.heldItems)
     } else {
@@ -156,6 +160,8 @@ fun Level.applyBlackjack() {
         map[keeper.pos] = Terrain.PEDESTAL
         losBlocking[keeper.pos] = false
     }
+
+    Random.popGenerator()
 }
 
 @LevelCreationHooks

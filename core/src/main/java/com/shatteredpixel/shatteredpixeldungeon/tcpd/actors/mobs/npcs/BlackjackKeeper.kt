@@ -6,6 +6,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle
+import com.shatteredpixel.shatteredpixeldungeon.items.Generator
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
@@ -13,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTrack
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.BlackjackKeeperSprite
 import com.watabou.utils.Bundle
+import com.watabou.utils.Random
 
 class BlackjackKeeper : NPC() {
     init {
@@ -22,7 +24,7 @@ class BlackjackKeeper : NPC() {
     }
 
     var heldItems: MutableList<Item> = mutableListOf()
-    var seenHero: Boolean = false
+    private var seenHero: Boolean = false
 
     protected override fun act(): Boolean {
         sprite.turnTo(pos, Dungeon.hero.pos)
@@ -66,6 +68,14 @@ class BlackjackKeeper : NPC() {
     }
 
     override fun reset(): Boolean = true
+
+    fun generateExtraLoot() {
+        var amount = Random.NormalIntRange(2, 5)
+        if (heldItems.size < 5) amount += 2
+        repeat(amount) {
+            heldItems.add(Generator.random())
+        }
+    }
 
     override fun interact(c: Char?): Boolean {
         if (c !== Dungeon.hero) {
