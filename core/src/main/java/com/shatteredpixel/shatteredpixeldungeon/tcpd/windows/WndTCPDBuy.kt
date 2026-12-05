@@ -23,7 +23,9 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.redButton
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.spacer
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.vertical
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.verticalJustified
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.ContainerItem
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currency
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.ObscuredItem
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ui.TCPDCurrencyIndicator
 
 class WndTCPDBuy(
@@ -44,7 +46,11 @@ class WndTCPDBuy(
             horizontal {
                 val icon = itemSprite(ItemSpriteDescriptor.Heap(heap))
                 spacer(Vec2(1, 0))
-                label("${currency.displayAmount(price)}: ${Messages.titleCase(item.name())}", 9).also {
+                label(
+                    "${currency.displayAmount(price)}: ${Messages.titleCase(item.name())}",
+                    size = 9,
+                    multiline = true,
+                ).also {
                     it.widget.hardlight(TITLE_COLOR)
                     it.widget.setPos(it.widget.left(), icon.widget.y + (icon.widget.height() - it.widget.height()) / 2)
                 }
@@ -83,6 +89,10 @@ class WndTCPDBuy(
         val price = currency.sellPrice(item)
         currency.subtract(price)
         Catalog.countUses(currency.itemClass(), price)
+
+//        if (item is ContainerItem) {
+//            item = item.unpack() ?: return
+//        }
 
         if (!item.doPickUp(Dungeon.hero)) {
             Dungeon.level

@@ -8,10 +8,13 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.HallsPainter
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.npcs.BlackjackKeeper
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.BRANCH_TCPD_BLACKJACK
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.ObscuredItem
 import com.watabou.utils.Bundle
 import com.watabou.utils.Random
+import kotlin.math.min
 
 class BlackjackShopLevel : Level() {
     private var enteredFrom: ReturnInfo = Companion.enteredFrom
@@ -70,13 +73,26 @@ class BlackjackShopLevel : Level() {
         val items = Companion.itemsToSpawn
         Companion.itemsToSpawn = mutableListOf()
         Random.shuffle(positions)
-        for (idx in items.indices) {
-            val cell = positions[idx % positions.size]
 
-            drop(items[idx], cell).type = Heap.Type.FOR_SALE
+        // If items don't fit, discard the rest. Let's hope important ones fit
+        for (idx in 0..<(min(items.size, positions.size))) {
+            val cell = positions[idx]
+
+            placeItem(items[idx], cell)
         }
 
         Random.popGenerator()
+    }
+
+    private fun placeItem(
+        item: Item,
+        pos: Int,
+    ) {
+        if (Modifier.GAMBLECORE.active()) {
+            drop(ObscuredItem(item).also { it.rollPrice() }, pos).type = Heap.Type.FOR_SALE
+        } else {
+            drop(item, pos).type = Heap.Type.FOR_SALE
+        }
     }
 
     override fun storeInBundle(bundle: Bundle) {

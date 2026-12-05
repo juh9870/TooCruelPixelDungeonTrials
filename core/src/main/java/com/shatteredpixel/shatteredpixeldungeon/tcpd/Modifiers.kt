@@ -243,7 +243,12 @@ enum class Modifier(
     BLESSING_FOR_THE_WORTHY(97, tags = arrayOf(Tag.POSITIVE, Tag.BOSS)),
     TIMELESS_BODY(id = 98, tags = arrayOf(Tag.COMBAT, Tag.NEW_STUFF)),
     BLACKJACK(id = 99, tags = arrayOf(Tag.DUNGEON, Tag.ITEM, Tag.NEW_STUFF)),
-    // Next ID: 100
+    GAMBLECORE(
+        id = 100,
+        dependencies = arrayOf(BLACKJACK.id),
+        tags = arrayOf(Tag.ITEM, Tag.NEW_STUFF, Tag.RNG),
+    ),
+    // Next ID: 101
     ;
 
     val tags = Tag.process(dependencies.isNotEmpty(), tags)
