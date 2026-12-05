@@ -321,6 +321,7 @@ enum class Modifier(
             addConflict(ABANDONED_SHIP, HORDE)
             addConflict(INFERTILITY, REPOPULATION)
             addConflict(BLOODBAG, TIMELESS_BODY)
+            addConflict(FORCED_PACIFISM, EXTERMINATION)
         }
 
         fun fromVanilla(challengeId: Int): Modifier =
