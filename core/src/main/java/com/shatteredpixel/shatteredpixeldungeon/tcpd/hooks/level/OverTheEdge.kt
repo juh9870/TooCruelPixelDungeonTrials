@@ -194,7 +194,7 @@ fun Level.applyOverTheEdge() {
     }
 
     for (i in toDelete) {
-        if (Random.Float() < 0.8f && !heaps.containsKey(i)) {
+        if (Random.Float() < 0.8f && !heaps.containsKey(i) && insideMap(i)) {
             map[i] = Terrain.CHASM
         }
     }

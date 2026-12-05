@@ -34,7 +34,7 @@ fun Level.applyLoft() {
         if ((map[i] == Terrain.WALL || map[i] == Terrain.WALL_DECO) && insideMap(i)) {
             map[i] = Terrain.CHASM
         } else if (!insideMap(i)) {
-            map[i] = Terrain.CHASM
+            map[i] = Terrain.WALL
         }
     }
     buildFlagMaps()
