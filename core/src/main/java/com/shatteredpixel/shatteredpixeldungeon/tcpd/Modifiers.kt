@@ -27,7 +27,10 @@ import com.watabou.utils.BArray
 import com.watabou.utils.Bundlable
 import com.watabou.utils.Bundle
 import com.watabou.utils.DeviceCompat
+import com.watabou.utils.GameMath
 import com.watabou.utils.Random
+import kotlin.math.max
+import kotlin.math.min
 
 enum class Modifier(
     val id: Int,
@@ -449,6 +452,7 @@ class Modifiers() : Bundlable {
         fun debugModeActive(): Boolean = DeviceCompat.isDebug()
 
         fun randomModifiers(amount: Int): Modifiers {
+            val amount = min(max(1, amount), randomizeLimit())
             if (amount >= Modifier.ALL.size / 4) {
                 // Fallback to simple algorithm if too many mods are requested
                 val mods = Modifiers()
@@ -490,6 +494,8 @@ class Modifiers() : Bundlable {
             }
             return mods
         }
+
+        fun randomizeMinimum(): Int = 1
 
         fun randomizeLimit(): Int = 9
 

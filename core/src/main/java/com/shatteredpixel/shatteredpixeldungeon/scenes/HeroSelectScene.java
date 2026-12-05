@@ -887,8 +887,9 @@ public class HeroSelectScene extends PixelScene {
 				chkChals.setRect(0, 20, 120, 16);
 				add(chkChals);
 
+				int min = Modifiers.Companion.randomizeMinimum();
 				int max = Modifiers.Companion.randomizeLimit();
-				optChals = new OptionSlider(Messages.get(HeroSelectScene.class, "randomize_chals_title"), "0", Integer.toString(max), 0, max) {
+				optChals = new OptionSlider(Messages.get(HeroSelectScene.class, "randomize_chals_title"), Integer.toString(min), Integer.toString(max), min, max) {
 					@Override
 					protected void onChange() {
 						//do nothing immediately
