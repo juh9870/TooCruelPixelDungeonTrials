@@ -1,6 +1,6 @@
 {
     "name": "Normal",
-    "version": 2,
+    "version": 3,
     "trials": [
         {
             "name": "Tier List",
@@ -51,6 +51,10 @@
         {
             "name": "Timeless Wealth",
             "modifiers": "1111jppnQqYwf1h"
+        },
+        {
+            "name": "Gambling Addiction",
+            "modifiers": "11111Bht3vU75CQw"
         }
     ]
 }
