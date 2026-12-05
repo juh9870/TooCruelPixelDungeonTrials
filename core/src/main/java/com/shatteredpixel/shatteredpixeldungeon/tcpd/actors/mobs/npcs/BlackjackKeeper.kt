@@ -10,7 +10,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTracker
-import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SwitchLevelBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.BlackjackKeeperSprite
 import com.watabou.utils.Bundle
@@ -31,7 +30,7 @@ class BlackjackKeeper : NPC() {
 
         if (!seenHero && Dungeon.level.heroFOV[pos]) {
             if (Dungeon.level !is BlackjackShopLevel) {
-                yell(Messages.get(this, "greeting"))
+                yell(Messages.get(this, "greeting", Messages.titleCase(Dungeon.hero.name())))
             }
             seenHero = true
         }
@@ -41,7 +40,7 @@ class BlackjackKeeper : NPC() {
     }
 
     fun sayWelcome() {
-        yell(Messages.get(this, "greeting"))
+        yell(Messages.get(this, "welcome"))
     }
 
     override fun defenseSkill(enemy: Char?): Int = INFINITE_EVASION
@@ -57,6 +56,7 @@ class BlackjackKeeper : NPC() {
 
     fun flee() {
         if (Dungeon.level is BlackjackShopLevel) return
+        yell(Messages.get(this, "goodbye"))
         destroy()
 
         sprite?.killAndErase()
@@ -80,6 +80,7 @@ class BlackjackKeeper : NPC() {
                 Buff.affect(Dungeon.hero, BlackjackTracker::class.java).leaveShop()
                 lvl.exitShop()
             }
+
             else -> {
                 Buff.affect(Dungeon.hero, BlackjackTracker::class.java).enterShop()
                 BlackjackShopLevel.enter(heldItems)
