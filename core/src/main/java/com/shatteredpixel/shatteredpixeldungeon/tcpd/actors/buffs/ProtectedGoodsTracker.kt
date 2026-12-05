@@ -37,23 +37,24 @@ class ProtectedGoodsTracker :
     override fun attachTo(target: Char?): Boolean = super.attachTo(target).also { if (it) diactivate() }
 
     override fun act(): Boolean {
-        if (items.isNotEmpty()) {
-            if (Modifier.BLACKJACK.active()) {
-                affect(Dungeon.hero, BlackjackTracker::class.java).summonKeeper(items)
-                items.filterMapInPlace {
-                    val value = BlackjackToken.amountForItem(it)
-                    if (value > 0) {
-                        BlackjackToken(value)
-                    } else {
-                        null
-                    }
-                }
-            }
-        }
-
         if (items.isEmpty()) {
             diactivate()
             return true
+        } else {
+            if (Modifier.BLACKJACK.active()) {
+                val itemsForKeeper = mutableListOf<Item>()
+                items.mapInPlace {
+                    val value = BlackjackToken.amountForItem(it)
+                    if (value > 0) {
+                        itemsForKeeper.add(it)
+                        BlackjackToken(value)
+                    } else {
+                        it
+                    }
+                }
+
+                affect(Dungeon.hero, BlackjackTracker::class.java).summonKeeper(itemsForKeeper)
+            }
         }
 
         PathFinder.buildDistanceMap(

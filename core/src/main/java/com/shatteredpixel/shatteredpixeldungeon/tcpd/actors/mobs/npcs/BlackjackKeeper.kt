@@ -113,6 +113,13 @@ class BlackjackKeeper : NPC() {
         ) {
             if (Dungeon.level is BlackjackShopLevel) return
 
+            for (mob in Dungeon.level.mobs) {
+                if (mob is BlackjackKeeper) {
+                    mob.heldItems.addAll(items)
+                    return
+                }
+            }
+
             GameScene.add(
                 BlackjackKeeper().also {
                     it.pos = pos

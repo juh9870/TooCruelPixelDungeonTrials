@@ -4,15 +4,14 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.mobs.npcs.BlackjackKeeper
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.watabou.utils.Bundle
 import com.watabou.utils.PathFinder
 import com.watabou.utils.Random
 
-class BlackjackTracker :
-    Buff(),
-    OnBossSlainBuff {
+class BlackjackTracker : Buff() {
     init {
         // act just before hero
         actPriority = HERO_PRIO + 1
@@ -65,6 +64,9 @@ class BlackjackTracker :
                 }
             }
             STATE_SUMMON_SHOPKEEPER -> {
+                val t = Error("Performing keeper summon on thread ${Thread.currentThread().id}")
+                t.printStackTrace()
+
                 BlackjackKeeper.appear(findGoodKeeperCell(), items)
                 items.clear()
             }
@@ -72,10 +74,6 @@ class BlackjackTracker :
         state = STATE_NONE
         diactivate()
         return true
-    }
-
-    override fun onBossSlain() {
-        enterState(STATE_SUMMON_SHOPKEEPER)
     }
 
     override fun storeInBundle(bundle: Bundle) {
@@ -115,7 +113,7 @@ class BlackjackTracker :
 
         for (o in PathFinder.NEIGHBOURS8) {
             val cell = origin + o
-            if (!lvl.insideMap(cell) || blocked[cell]) continue
+            if (!lvl.insideMap(cell) || blocked[cell] || lvl.solid[cell] || lvl.pit[cell]) continue
             goodCells.add(cell)
         }
 
