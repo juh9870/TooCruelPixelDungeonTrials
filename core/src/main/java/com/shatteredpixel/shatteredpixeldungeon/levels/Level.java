@@ -1177,6 +1177,9 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public int fallCell( boolean fallIntoPit ) {
+        Integer hookRes = LevelHooksKt.fallCellHook(this, fallIntoPit);
+        if(hookRes != null) return hookRes;
+
 		int result;
 		do {
 			result = randomRespawnCell( null );

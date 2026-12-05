@@ -5,6 +5,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Statue
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level
+import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.ExterminationItemLock
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.blobs.findBlob
@@ -87,6 +89,49 @@ fun Level.applyInYourFace() {
         mob.pos = cell
         mob.state = mob.PASSIVE
         Buff.affect(mob, DelayedBeckon::class.java).start(0)
+        this.mobs.add(mob)
+    }
+}
+
+@LevelCreationHooks
+fun Level.applyApproachingInfinity() {
+    if (isLevelBossOrSpecial()) return
+
+    val blocked = BooleanArray(length())
+    for (mob in mobs) {
+        blocked[mob.pos] = true
+    }
+    for (transition in transitions) {
+        blocked[transition.cell()] = true
+        for (point in transition.points) {
+            blocked[pointToCell(point)] = true
+        }
+    }
+
+    if (this is RegularLevel) {
+        val entrancePos = getTransition(null)?.cell()
+        if (entrancePos != null) {
+            val room = room(entrancePos)
+            if (room != null) {
+                for (point in room.points) {
+                    blocked[pointToCell(point)] = true
+                }
+            }
+        }
+        for (room in rooms()) {
+            if (room is SpecialRoom) {
+                for (point in room.points) {
+                    blocked[pointToCell(point)] = true
+                }
+            }
+        }
+    }
+
+    for (pos in 0..<length()) {
+        if (solid[pos] || blocked[pos] || pit[pos] || !insideMap(pos)) continue
+        val mob = createMob()
+        mob.pos = pos
+        mob.state = mob.SLEEPING
         this.mobs.add(mob)
     }
 }

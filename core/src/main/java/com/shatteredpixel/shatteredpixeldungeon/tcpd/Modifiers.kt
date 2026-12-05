@@ -71,6 +71,7 @@ enum class Modifier(
     HORDE(11, tags = arrayOf(Tag.ENEMY, Tag.LEVEL)) {
         override fun _nMobsMult(): Float = 2f
     },
+    APPROACHING_INFINITY(id = 101, dependencies = arrayOf(HORDE.id), tags = arrayOf(Tag.ENEMY, Tag.LEVEL, Tag.SILLY)),
     INVASION(12, tags = arrayOf(Tag.HARD, Tag.ENEMY, Tag.LEVEL)),
     GREAT_MIGRATION(
         13,
@@ -251,7 +252,7 @@ enum class Modifier(
         dependencies = arrayOf(BLACKJACK.id),
         tags = arrayOf(Tag.ITEM, Tag.NEW_STUFF, Tag.RNG),
     ),
-    // Next ID: 101
+    // Next ID: 102
     ;
 
     val tags = Tag.process(dependencies.isNotEmpty(), tags)

@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level.TIME_TO_RESPAWN
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
@@ -21,6 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.Exterminating
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.MindVisionExtBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.furrowCell
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyApproachingInfinity
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyBlackjack
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyBoxed
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.level.applyCursed
@@ -147,6 +149,9 @@ private fun Level.applyEnemyModifications() {
     }
     if (Modifier.IN_YOUR_FACE.active()) {
         applyInYourFace()
+    }
+    if (Modifier.APPROACHING_INFINITY.active()) {
+        applyApproachingInfinity()
     }
     if (Modifier.EXTERMINATION.active()) {
         applyExtermination()
@@ -417,6 +422,38 @@ fun Level.respawnCooldownHook(cooldown: Float): Float {
         }
     }
     return cooldown
+}
+
+fun Level.fallCellHook(fallIntoPit: Boolean): Int? {
+    if (Modifier.APPROACHING_INFINITY.active()) {
+        val goodCells = mutableListOf<Int>()
+        val blocked = BooleanArray(length())
+        for (mob in mobs) {
+            blocked[mob.pos] = true
+        }
+        for (trap in traps) {
+            blocked[trap.key] = true
+        }
+        if (this is RegularLevel) {
+            for (room in rooms()) {
+                if (room is SpecialRoom) {
+                    for (point in room.points) {
+                        blocked[
+                            pointToCell(
+                                point,
+                            ),
+                        ] = true
+                    }
+                }
+            }
+        }
+        for (pos in 0..<length()) {
+            if (passable[pos] && !blocked[pos]) goodCells.add(pos)
+        }
+        if (goodCells.isEmpty()) return randomRespawnCell(null)
+        return Random.element(goodCells)
+    }
+    return null
 }
 
 fun Level.transitionNow(
