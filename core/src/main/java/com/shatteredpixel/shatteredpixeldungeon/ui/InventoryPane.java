@@ -349,6 +349,7 @@ public class InventoryPane extends Component {
 			energyTxt.measure();
 			energyTxt.visible = energy.visible = Dungeon.energy > 0;
 
+            tcpdCurrencies.visible = true;
             tcpdCurrencies.updateInfo(goldTxt.x, goldTxt.y);
             goldTxt.visible = gold.visible = energyTxt.visible = energy.visible = false; // disable base game widgets
 		} else {

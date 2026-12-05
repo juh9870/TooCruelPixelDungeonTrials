@@ -33,7 +33,7 @@ enum class Currency {
 
         override fun iconSmall(): Image = Icons.get(Icons.COIN_SML)
 
-        override fun hardlightColor(): Int = Window.TITLE_COLOR
+        override fun hardlightColor(): Int = 0xFFFF00
 
         override fun textIcon(): Int = FloatingText.GOLD
 

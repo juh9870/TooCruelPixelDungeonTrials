@@ -185,7 +185,7 @@ public class WndBag extends WndTabbed {
             PixelScene.align(currs);
             add(currs);
 
-            titleWidth = currs.width();
+            titleWidth = currs.left();
         } else if (Dungeon.energy == 0) {
 			ItemSprite gold = new ItemSprite(ItemSpriteSheet.GOLD, null);
 			gold.x = width - gold.width();

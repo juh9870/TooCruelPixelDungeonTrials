@@ -139,9 +139,3 @@ private class TCPDCurrencyWidget(
         this.txt.alpha(alpha)
     }
 }
-
-class TCPDInventoryWindowWidget : TcpdComponent(chrome = Chrome.get(Chrome.Type.BLANK)) {
-    override fun Ui.drawUi() {
-        TODO("Not yet implemented")
-    }
-}

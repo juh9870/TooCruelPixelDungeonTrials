@@ -24,11 +24,18 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.spacer
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.vertical
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.verticalJustified
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currency
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ui.TCPDCurrencyIndicator
 
 class WndTCPDBuy(
     val currency: Currency,
     val heap: Heap,
 ) : TcpdWindow() {
+    init {
+        INSTANCE?.hide()
+        INSTANCE = this
+        TCPDCurrencyIndicator.show(currency)
+    }
+
     override fun Ui.drawUi() {
         val item = heap.peek()
 
@@ -65,6 +72,11 @@ class WndTCPDBuy(
         }
     }
 
+    override fun hide() {
+        super.hide()
+        TCPDCurrencyIndicator.hide(currency)
+    }
+
     private fun buy(heap: Heap) {
         val item = heap.pickUp() ?: return
 
@@ -83,5 +95,8 @@ class WndTCPDBuy(
     companion object {
         private const val GAP = 2f
         private const val BTN_HEIGHT = 18
+
+        @Suppress("ktlint:standard:property-naming")
+        private var INSTANCE: WndTCPDBuy? = null
     }
 }

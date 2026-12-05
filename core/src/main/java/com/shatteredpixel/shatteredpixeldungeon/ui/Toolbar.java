@@ -38,6 +38,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.ui.TCPDCurrencyIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndKeyBindings;
@@ -317,7 +318,7 @@ public class Toolbar extends Component {
 		btnSearch.icon( 192, 0, 16, 16 );
 		
 		add(btnInventory = new Tool(0, 0, 24, 26) {
-			private CurrencyIndicator ind;
+			private TCPDCurrencyIndicator ind;
 
 			private Image arrow;
 
@@ -364,7 +365,7 @@ public class Toolbar extends Component {
 				arrow.tint(0x3D2E18, 1f);
 				add(arrow);
 
-				ind = new CurrencyIndicator();
+				ind = new TCPDCurrencyIndicator();
 				add(ind);
 			}
 
