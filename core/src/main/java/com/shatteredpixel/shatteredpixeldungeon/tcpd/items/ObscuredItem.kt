@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.tcpd.items
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal
@@ -25,15 +24,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWea
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog
-import com.watabou.noosa.audio.Sample
 import com.watabou.utils.Bundle
 import com.watabou.utils.Random
-import java.util.ArrayList
 import kotlin.math.max
 
-class ObscuredItem :
-    Item,
-    ContainerItem {
+class ObscuredItem : Item {
     init {
         image = ItemSpriteSheet.CRYSTAL_CHEST
     }
@@ -54,8 +49,6 @@ class ObscuredItem :
     fun rollPrice() {
         this.price = max(1, Random.NormalFloat(item.value() * 0.66f, item.value() * 1.2f).toInt())
     }
-
-    override fun unpack(): Item = item
 
     override fun isUpgradable(): Boolean = false
 
@@ -83,7 +76,7 @@ class ObscuredItem :
             is Bomb -> Messages.get(this, "item_bomb", item.name())
             is Key -> Messages.get(this, "item_key", item.name())
             is Trinket -> Messages.get(this, "item_trinket", item.name())
-            is Gold, is EnergyCrystal, is CurrencyItem -> Messages.get(this, "item_currency", item.name())
+            else if CurrencyItem.isCurrency(this) -> Messages.get(this, "item_currency", item.name())
             else -> Messages.get(this, "item_misc", item.name())
         }
 

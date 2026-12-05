@@ -6,11 +6,14 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle
+import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator
+import com.shatteredpixel.shatteredpixeldungeon.items.Gold
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTracker
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.CurrencyItem
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.BlackjackKeeperSprite
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions
@@ -75,8 +78,12 @@ class BlackjackKeeper : NPC() {
     fun generateExtraLoot() {
         var amount = Random.NormalIntRange(2, 5)
         if (heldItems.size < 5) amount += 2
-        repeat(amount) {
-            heldItems.add(Generator.random())
+        var attempts = 30
+        while (amount > 0 && attempts-- > 0) {
+            val item = Generator.randomUsingDefaults()
+            if (item.value() == 0 || CurrencyItem.isCurrency(item)) continue
+            heldItems.add(item)
+            amount--
         }
     }
 

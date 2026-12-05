@@ -4,17 +4,13 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Margins
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.TcpdWindow
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Vec2
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.layout.Ui
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.painter.ItemSpriteDescriptor
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.painter.TextureDescriptor
-import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.activeLabel
-import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.dimInactiveVisual
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.horizontal
-import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.image
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.itemSprite
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.label
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.labelWithIcon
@@ -23,9 +19,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.redButton
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.spacer
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.vertical
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.widgets.verticalJustified
-import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.ContainerItem
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currency
-import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.ObscuredItem
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ui.TCPDCurrencyIndicator
 
 class WndTCPDBuy(

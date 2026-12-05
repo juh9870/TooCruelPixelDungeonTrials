@@ -188,4 +188,8 @@ abstract class CurrencyItem : Item() {
     override fun isUpgradable(): Boolean = false
 
     override fun isIdentified(): Boolean = true
+
+    companion object {
+        fun isCurrency(item: Item) = item is CurrencyItem || item is Gold || item is EnergyCrystal
+    }
 }
