@@ -110,7 +110,7 @@ class ProtectedGoodsTracker :
     }
 
     override fun onBossSlain() {
-        spend(-cooldown())
+        timeToNow()
     }
 
     override fun storeInBundle(bundle: Bundle) {

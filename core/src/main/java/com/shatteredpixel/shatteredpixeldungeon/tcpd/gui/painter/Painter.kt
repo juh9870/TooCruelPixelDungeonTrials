@@ -2,8 +2,10 @@ package com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.painter
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets
 import com.shatteredpixel.shatteredpixeldungeon.Chrome
+import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene
 import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.TCPDIcons
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.margins
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Margins
@@ -11,6 +13,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Pos2
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Rect
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.Vec2
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.layout.UiId
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.painter.NinePatchDescriptor.Gradient
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.TCPDItemSpriteSheet
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.LRUCache
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons
@@ -113,6 +116,12 @@ class Painter internal constructor(
         texture: TextureDescriptor,
     ): Image = add(id, VisualElement.NativeImage(pos, texture)) as Image
 
+    fun drawItemSprite(
+        id: UiId,
+        pos: Pos2,
+        descriptor: ItemSpriteDescriptor,
+    ): Image = add(id, VisualElement.ItemSprite(pos, descriptor)) as Image
+
     fun drawText(
         id: UiId,
         rect: Rect,
@@ -181,6 +190,11 @@ internal sealed class VisualElement {
     data class NativeImage(
         val pos: Pos2,
         val texture: TextureDescriptor,
+    ) : VisualElement()
+
+    data class ItemSprite(
+        val pos: Pos2,
+        val descriptor: ItemSpriteDescriptor,
     ) : VisualElement()
 
     data class Component(
@@ -286,6 +300,26 @@ internal sealed class VisualElement {
                 block.size(rect.width().toFloat(), rect.height().toFloat())
                 block.resetColor()
                 return block
+            }
+
+            is ItemSprite -> {
+                val sprite =
+                    if (cached?.first is ItemSprite && cached.second is com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite) {
+                        val old = cached.first as ItemSprite
+                        if (old.descriptor == descriptor) {
+                            val sprite = cached.second as com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite
+                            sprite
+                        } else {
+                            null
+                        }
+                    } else {
+                        null
+                    } ?: descriptor.get()
+
+                sprite.x = pos.x.toFloat()
+                sprite.y = pos.y.toFloat()
+                sprite.scale.set(1f)
+                return sprite
             }
 
             is Component -> {
@@ -531,6 +565,22 @@ sealed interface NinePatchDescriptor {
             is FlatColor -> Margins.same(0)
             is Gradient -> Margins.same(0)
             is TextureId -> margins
+        }
+}
+
+sealed interface ItemSpriteDescriptor {
+    data class Item(
+        val item: com.shatteredpixel.shatteredpixeldungeon.items.Item,
+    ) : ItemSpriteDescriptor
+
+    data class Heap(
+        val heap: com.shatteredpixel.shatteredpixeldungeon.items.Heap,
+    ) : ItemSpriteDescriptor
+
+    fun get(): ItemSprite =
+        when (this) {
+            is ItemSpriteDescriptor.Heap -> ItemSprite(heap)
+            is ItemSpriteDescriptor.Item -> ItemSprite(item)
         }
 }
 

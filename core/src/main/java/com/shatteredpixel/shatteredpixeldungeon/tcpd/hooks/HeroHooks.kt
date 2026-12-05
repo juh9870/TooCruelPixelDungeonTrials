@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CloakOfShadows
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HolyTome
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand
@@ -48,6 +49,11 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SwitchLevelBuf
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.UninspiredToLearnBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.XpMultiplierBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.forEachBuff
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.items.Currency
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.windows.WndTCPDBuy
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndTradeItem
+import com.watabou.noosa.Game
 import com.watabou.noosa.tweeners.Delayer
 import com.watabou.utils.Random
 
@@ -173,6 +179,20 @@ fun Hero.moveHook(step: Int): Int {
         }
     }
     return step
+}
+
+/**
+ * Called before item buy window is opened. Returning `true` will prevent
+ * original buy window from opening
+ */
+fun Hero.actBuyHook(heap: Heap): Boolean {
+    if (Dungeon.level is BlackjackShopLevel) {
+        Game.runOnRenderThread {
+            GameScene.show(WndTCPDBuy(Currency.BLACKJACK_TOKENS, heap))
+        }
+        return true
+    }
+    return false
 }
 
 fun Hero.switchLevelHook() {

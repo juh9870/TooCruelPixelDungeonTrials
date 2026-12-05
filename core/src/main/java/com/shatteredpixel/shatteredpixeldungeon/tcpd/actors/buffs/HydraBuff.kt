@@ -21,7 +21,7 @@ class HydraBuff : Buff() {
         wantSpawn += count
         doSpawns()
         if (wantSpawn > 0) {
-            spend(-cooldown())
+            timeToNow()
         }
     }
 

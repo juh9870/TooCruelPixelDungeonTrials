@@ -4,14 +4,19 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon
 import com.shatteredpixel.shatteredpixeldungeon.Statistics
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText
+import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal
+import com.shatteredpixel.shatteredpixeldungeon.items.Gold
 import com.shatteredpixel.shatteredpixeldungeon.items.Item
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.TCPDIcons
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.effects.TCPDFloatingText
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.TCPDItemSpriteSheet
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window
 import com.watabou.noosa.Image
@@ -32,6 +37,12 @@ enum class Currency {
 
         override fun textIcon(): Int = FloatingText.GOLD
 
+        override fun itemIcon(): Int = ItemSpriteSheet.GOLD
+
+        override fun itemClass(): Class<*> = Gold::class.java
+
+        override fun displayAmount(amount: Int): String = "${amount}g"
+
         override fun amount(): Int = Dungeon.gold
 
         override fun setAmount(amount: Int) {
@@ -39,6 +50,8 @@ enum class Currency {
         }
 
         override fun itemValue(item: Item): Int = item.value()
+
+        override fun sellPrice(item: Item): Int = Shopkeeper.sellPrice(item)
     },
     ENERGY {
         override fun iconSmall(): Image = Icons.get(Icons.ENERGY_SML)
@@ -46,6 +59,12 @@ enum class Currency {
         override fun hardlightColor(): Int = 0x44CCFF
 
         override fun textIcon(): Int = FloatingText.ENERGY
+
+        override fun itemIcon(): Int = ItemSpriteSheet.ENERGY
+
+        override fun itemClass(): Class<*> = EnergyCrystal::class.java
+
+        override fun displayAmount(amount: Int): String = "${amount}e"
 
         override fun amount(): Int = Dungeon.energy
 
@@ -63,6 +82,12 @@ enum class Currency {
         override fun hardlightColor(): Int = 0x3D993D
 
         override fun textIcon(): Int = TCPDFloatingText.BLACKJACK_TOKEN
+
+        override fun itemIcon(): Int = TCPDItemSpriteSheet.BLACKJACK_TOKEN
+
+        override fun itemClass(): Class<*> = BlackjackToken::class.java
+
+        override fun displayAmount(amount: Int): String = "${amount}t"
 
         override fun amount(): Int = Dungeon.tcpdData.currencies.blackjackTokens
 
@@ -82,6 +107,12 @@ enum class Currency {
 
     abstract fun textIcon(): Int
 
+    abstract fun itemIcon(): Int
+
+    abstract fun itemClass(): Class<*>
+
+    abstract fun displayAmount(amount: Int): String
+
     abstract fun amount(): Int
 
     abstract fun setAmount(amount: Int)
@@ -89,6 +120,8 @@ enum class Currency {
     abstract fun itemValue(item: Item): Int
 
     open fun visible(): Boolean = amount() > 0
+
+    open fun sellPrice(item: Item): Int = itemValue(item)
 
     fun subtract(subtract: Int) {
         setAmount(max(0, amount() - subtract))

@@ -7,6 +7,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.hooks.useMemo
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.layout.Ui
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.layout.UiResponse
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.layout.WidgetResponse
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.gui.painter.TextureDescriptor
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.utils.LRUCache
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock
 import com.watabou.noosa.RenderedText
@@ -51,6 +52,44 @@ fun Ui.activeLabel(
     val res = UiText(text, size, multiline).show(this)
     dimInactiveText(res)
     return res
+}
+
+fun Ui.labelWithIcon(
+    icon: TextureDescriptor,
+    text: String,
+    size: Int,
+    gap: Int = 1,
+    multiline: Boolean = false,
+    dimInactive: Boolean = false,
+    centered: Boolean = false,
+) = if (centered) {
+    stackJustified(justifyVertical = false) {
+        val icon =
+            image(icon).also {
+                if (dimInactive) dimInactiveVisual(it)
+            }
+        val text =
+            label(text, size, multiline).also {
+                if (dimInactive) dimInactiveText(it)
+                it.widget.setPos(
+                    it.widget.left() + icon.widget.width() / 2 + gap / 2,
+                    icon.widget.y + (icon.widget.height() - it.widget.height()) / 2,
+                )
+            }
+        icon.widget.x = text.widget.left() - icon.widget.width - gap
+    }
+} else {
+    horizontal {
+        val icon =
+            image(icon).also {
+                if (dimInactive) dimInactiveVisual(it)
+            }
+        spacer(Vec2(gap, 0))
+        label(text, size, multiline).also {
+            if (dimInactive) dimInactiveText(it)
+            it.widget.setPos(it.widget.left(), icon.widget.y + (icon.widget.height() - it.widget.height()) / 2)
+        }
+    }
 }
 
 fun Ui.dimInactiveText(

@@ -125,7 +125,7 @@ class BlackjackTracker :
 
     private fun enterState(state: State) {
         this.state = state
-        spend(-cooldown())
+        timeToNow()
     }
 
     companion object {

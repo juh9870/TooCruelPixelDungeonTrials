@@ -1091,6 +1091,8 @@ public class Hero extends Char {
 			
 			Heap heap = Dungeon.level.heaps.get( dst );
 			if (heap != null && heap.type == Type.FOR_SALE && heap.size() == 1) {
+                if(HeroHooksKt.actBuyHook(this, heap)) return false;
+
 				Game.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {
