@@ -6,6 +6,26 @@
 
 > Released on ReleaseDate
 
+### Added
+
+- Blackjack modifier (by juh9870)
+- Gamblecore modifier (by juh9870)
+- Timeless Body modifier (by juh9870)
+- Gambling Addiction trial (by juh9870)
+- Timeless Wealth Trial (by juh9870)
+
+### Changed
+
+- Ordering of application of level & item related modifiers (by juh9870)
+- Changed crash handler from UCE to ANDROID EH (by juh9870)
+
+### Fixed
+
+- Typos (by juh9870)
+- Protected Goods loot is no longer lost upon revival (by juh9870)
+- Various other modifiers losing their data upon revival (by juh9870)
+- Tier-Up reset upon revival (by juh9870)
+
 ## [0.18.1]
 
 > Released on 2026-11-30
