@@ -233,6 +233,7 @@ enum class Modifier(
         override fun _nMobsMult(): Float = 0f
     },
     UNINSPIRED_TO_LEARN(89, tags = arrayOf(Tag.HERO, Tag.BOSS)),
+    SIMPLIFIED_PROGRESSION(102, dependencies = arrayOf(UNINSPIRED_TO_LEARN.id), tags = arrayOf(Tag.HERO)),
     PROTECTED_GOODS(92, tags = arrayOf(Tag.ITEM, Tag.BOSS, Tag.DUNGEON)),
     BOSS_RUSH(
         93,
@@ -252,7 +253,7 @@ enum class Modifier(
         dependencies = arrayOf(BLACKJACK.id),
         tags = arrayOf(Tag.ITEM, Tag.NEW_STUFF, Tag.RNG),
     ),
-    // Next ID: 102
+    // Next ID: 103
     ;
 
     val tags = Tag.process(dependencies.isNotEmpty(), tags)

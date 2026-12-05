@@ -44,6 +44,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.PrisonExpress
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.RacingTheDeath
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.RetieredBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SafetyBuffer
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SimplifiedProgressionBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SteelBody
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.SwitchLevelBuff
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.UninspiredToLearnBuff
@@ -115,6 +116,9 @@ fun Hero.heroLiveHook() {
     }
     if (Modifier.UNINSPIRED_TO_LEARN.active()) {
         Buff.affect(this, UninspiredToLearnBuff::class.java)
+    }
+    if (Modifier.SIMPLIFIED_PROGRESSION.active()) {
+        Buff.affect(this, SimplifiedProgressionBuff::class.java)
     }
     if (Modifier.BLESSING_FOR_THE_WORTHY.active()) {
         Buff.affect(this, BlessingWorthyBuff::class.java)
