@@ -13,6 +13,9 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.actors.buffs.BlackjackTracker
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.levels.BlackjackShopLevel
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.sprites.BlackjackKeeperSprite
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions
+import com.watabou.noosa.Game
+import com.watabou.noosa.Image
 import com.watabou.utils.Bundle
 import com.watabou.utils.Random
 
@@ -87,13 +90,45 @@ class BlackjackKeeper : NPC() {
         }
         when (val lvl = Dungeon.level) {
             is BlackjackShopLevel -> {
-                Buff.affect(Dungeon.hero, BlackjackTracker::class.java).leaveShop()
-                lvl.exitShop()
+                Game.runOnRenderThread {
+                    GameScene.show(
+                        object : WndOptions(
+                            BlackjackKeeperSprite() as Image,
+                            Messages.get(this@BlackjackKeeper, "exit_shop"),
+                            Messages.get(this@BlackjackKeeper, "exit_shop_warn"),
+                            Messages.get(this@BlackjackKeeper, "exit_shop_confirm"),
+                            Messages.get(this@BlackjackKeeper, "exit_shop_stay"),
+                        ) {
+                            override fun onSelect(index: Int) {
+                                if (index == 0) {
+                                    Buff.affect(Dungeon.hero, BlackjackTracker::class.java).leaveShop()
+                                    lvl.exitShop()
+                                }
+                            }
+                        },
+                    )
+                }
             }
 
             else -> {
-                Buff.affect(Dungeon.hero, BlackjackTracker::class.java).enterShop()
-                BlackjackShopLevel.enter(heldItems)
+                Game.runOnRenderThread {
+                    GameScene.show(
+                        object : WndOptions(
+                            BlackjackKeeperSprite() as Image,
+                            Messages.get(this@BlackjackKeeper, "enter_shop"),
+                            Messages.get(this@BlackjackKeeper, "enter_shop_desc"),
+                            Messages.get(this@BlackjackKeeper, "enter_shop_confirm"),
+                            Messages.get(this@BlackjackKeeper, "enter_shop_stay"),
+                        ) {
+                            override fun onSelect(index: Int) {
+                                if (index == 0) {
+                                    Buff.affect(Dungeon.hero, BlackjackTracker::class.java).enterShop()
+                                    BlackjackShopLevel.enter(heldItems)
+                                }
+                            }
+                        },
+                    )
+                }
             }
         }
         return false
