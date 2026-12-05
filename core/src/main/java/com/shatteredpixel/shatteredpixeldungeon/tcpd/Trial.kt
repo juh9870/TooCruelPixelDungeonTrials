@@ -444,6 +444,30 @@ class Trials : Bundlable {
                 wantClass.title(),
             )
 
+        fun calculateModifiersUsage(): String {
+            val trials = load()
+            val usage = mutableMapOf<Modifier, Int>()
+            for (modifier in Modifier.entries) {
+                usage[modifier] = 0
+            }
+            for (group in trials.groups) {
+                for (trial in group.trials) {
+                    val mods = trial.getModifiers() ?: continue
+                    for (modifier in Modifier.entries) {
+                        if (mods.isEnabled(modifier)) {
+                            usage[modifier] = usage[modifier]!! + 1
+                        }
+                    }
+                }
+            }
+
+            return "trial,amount\n" +
+                usage
+                    .toList()
+                    .sortedWith(compareBy({ it.second }, { it.first }))
+                    .joinToString(separator = "\n") { "${it.first.localizedName()},${it.second}" }
+        }
+
         fun checkForUpdates() {
             for (group in load().groups) {
                 if (group.url.isBlank() || group.isUpdating) {
