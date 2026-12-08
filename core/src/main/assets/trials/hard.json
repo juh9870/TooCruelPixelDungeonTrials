@@ -1,6 +1,6 @@
 {
   "name": "Hard",
-  "version": 3,
+  "version": 4,
   "trials": [
     {
       "name": "Boss Hunt",
@@ -52,6 +52,10 @@
       "name": "Academy Dropout",
       "modifiers": "zmM9z8X",
       "locked_class": "MAGE"
+    },
+    {
+      "name": "Trap Generation Facility",
+      "modifiers": "11111126zNpxE5D"
     }
   ]
 }
