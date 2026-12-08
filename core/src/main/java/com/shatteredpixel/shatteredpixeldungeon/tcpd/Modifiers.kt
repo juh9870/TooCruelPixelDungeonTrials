@@ -252,7 +252,7 @@ enum class Modifier(
         dependencies = arrayOf(BLACKJACK.id),
         tags = arrayOf(Tag.ITEM, Tag.NEW_STUFF, Tag.RNG),
     ),
-    APPROACHING_INFINITY(id = 101, dependencies = arrayOf(HORDE.id, INFERTILITY.id), tags = arrayOf(Tag.ENEMY, Tag.LEVEL, Tag.SILLY)),
+    APPROACHING_INFINITY(id = 101, dependencies = arrayOf(HORDE.id, INFERTILITY.id), tags = arrayOf(Tag.ENEMY, Tag.LEVEL, Tag.EXTREME)),
     // Next ID: 103
     ;
 
