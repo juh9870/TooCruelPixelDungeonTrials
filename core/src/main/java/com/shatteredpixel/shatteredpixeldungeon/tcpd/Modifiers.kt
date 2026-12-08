@@ -253,7 +253,8 @@ enum class Modifier(
         tags = arrayOf(Tag.ITEM, Tag.NEW_STUFF, Tag.RNG),
     ),
     APPROACHING_INFINITY(id = 101, dependencies = arrayOf(HORDE.id, INFERTILITY.id), tags = arrayOf(Tag.ENEMY, Tag.LEVEL, Tag.EXTREME)),
-    // Next ID: 103
+    YET_ANOTHER_UPGRADE(id = 103, tags = arrayOf(Tag.ITEM)),
+    // Next ID: 104
     ;
 
     val tags = Tag.process(dependencies.isNotEmpty(), tags)
