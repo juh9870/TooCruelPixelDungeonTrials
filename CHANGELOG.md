@@ -6,20 +6,24 @@
 
 > Released on ReleaseDate
 
+## [0.20.0]
+
+> Released on 2026-12-09
+
 ### Added
 
-- Second Chance modifier (by juh9870)
-- Simplified Progression modifier (by juh9870)
-- Yet Another Upgrade modifier (by juh9870)
-- Approaching Infinity modifier (by juh9870)
-- Trap Generation Facility trial (by juh9870)
-- Nuclear Reaction trial (by juh9870)
+- Second Chance modifier
+- Simplified Progression modifier
+- Yet Another Upgrade modifier
+- Approaching Infinity modifier
+- Trap Generation Facility trial
+- Nuclear Reaction trial
 
 ### Fixed
 
-- Made Forced Pacifism conflict with Extermination (by juh9870)
-- Randomize function allowing to start custom run with 0 modifiers (by juh9870)
-- Empty map border with loft leading to bombs explosing outside the map (by juh9870)
+- Made Forced Pacifism conflict with Extermination
+- Randomize function allowing to start custom run with 0 modifiers
+- Empty map border with loft leading to bombs explosing outside the map
 
 ## [0.19.0]
 
@@ -565,7 +569,8 @@
 - Project seeded on top of Shattered Pixel Dungeon v3.0.0
 
 <!-- next-url -->
-[Unreleased]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.19.0...HEAD
+[Unreleased]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.20.0...HEAD
+[0.20.0]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.19.0...TCPD-0.20.0
 [0.19.0]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.18.1...TCPD-0.19.0
 [0.18.1]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.18.0...TCPD-0.18.1
 [0.18.0]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.17.3...TCPD-0.18.0
