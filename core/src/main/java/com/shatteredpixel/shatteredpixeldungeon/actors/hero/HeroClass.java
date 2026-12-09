@@ -92,6 +92,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifier;
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Modifiers;
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.Trials;
 import com.shatteredpixel.shatteredpixeldungeon.tcpd.ext.ItemExtKt;
+import com.shatteredpixel.shatteredpixeldungeon.tcpd.hooks.HeroClassHooksKt;
 import com.watabou.utils.DeviceCompat;
 
 public enum HeroClass {
@@ -163,39 +164,7 @@ public enum HeroClass {
 			}
 		}
 
-		if(Modifier.CURSED.active()) {
-			for (Item item : hero.belongings) {
-				ItemExtKt.curseIfAllowed(item, true);
-			}
-		}
-		if(Modifiers.Companion.debugModeActive()) {
-			new PotionOfHealing().collect();
-			new PotionOfMindVision().quantity(10).identify().collect();
-			new ScrollOfMagicMapping().quantity(100).identify().collect();
-			new ScrollOfUpgrade().quantity(100).identify().collect();
-			new WarHammer().identify().upgrade(9001).collect();
-			new WandOfDisintegration().upgrade(90001).collect();
-			Amulet amulet = new Amulet();
-			amulet.collect();
-			for (int s = 0; s < QuickSlot.SIZE; s++) {
-				if (Dungeon.quickslot.getItem(s) == null) {
-					Dungeon.quickslot.setSlot(s, amulet);
-					break;
-				}
-			}
-            new Alchemize().quantity(10).collect();
-
-			new TengusMask().collect();
-
-			new ScrollOfLullaby().quantity(10).identify().collect();
-
-			new ScrollOfRemoveCurse().identify().collect();
-
-			new PotionOfShielding().quantity(100).identify().collect();
-			new ScrollOfRecharging().quantity(100).identify().collect();
-			new PotionOfExperience().quantity(100).identify().collect();
-		}
-
+        HeroClassHooksKt.initHeroHook(this, hero);
 	}
 
 	public Badges.Badge masteryBadge() {
