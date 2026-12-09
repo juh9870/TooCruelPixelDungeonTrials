@@ -6,6 +6,21 @@
 
 > Released on ReleaseDate
 
+### Added
+
+- Second Chance modifier (by juh9870)
+- Simplified Progression modifier (by juh9870)
+- Yet Another Upgrade modifier (by juh9870)
+- Approaching Infinity modifier (by juh9870)
+- Trap Generation Facility trial (by juh9870)
+- Nuclear Reaction trial (by juh9870)
+
+### Fixed
+
+- Made Forced Pacifism conflict with Extermination (by juh9870)
+- Randomize function allowing to start custom run with 0 modifiers (by juh9870)
+- Empty map border with loft leading to bombs explosing outside the map (by juh9870)
+
 ## [0.19.0]
 
 > Released on 2026-12-05
