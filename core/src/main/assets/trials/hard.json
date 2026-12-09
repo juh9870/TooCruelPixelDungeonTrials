@@ -1,6 +1,6 @@
 {
   "name": "Hard",
-  "version": 4,
+  "version": 5,
   "trials": [
     {
       "name": "Boss Hunt",
@@ -56,6 +56,10 @@
     {
       "name": "Trap Generation Facility",
       "modifiers": "11111126zNpxE5D"
+    },
+    {
+      "name": "Nuclear Reaction",
+      "modifiers": "12LJ7YLqwAQpGzz6aCf"
     }
   ]
 }
