@@ -6,9 +6,13 @@
 
 > Released on ReleaseDate
 
+## [0.20.1]
+
+> Released on 2026-12-12
+
 ### Added
 
-- Bundled desktop builds (by juh9870)
+- Bundled desktop builds
 
 ## [0.20.0]
 
@@ -573,7 +577,8 @@
 - Project seeded on top of Shattered Pixel Dungeon v3.0.0
 
 <!-- next-url -->
-[Unreleased]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.20.0...HEAD
+[Unreleased]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.20.1...HEAD
+[0.20.1]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.20.0...TCPD-0.20.1
 [0.20.0]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.19.0...TCPD-0.20.0
 [0.19.0]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.18.1...TCPD-0.19.0
 [0.18.1]: https://github.com/juh9870/TooCruelPixelDungeonTrials/compare/TCPD-0.18.0...TCPD-0.18.1

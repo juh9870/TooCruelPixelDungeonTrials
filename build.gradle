@@ -18,8 +18,8 @@ allprojects {
         appPackageName = 'com.juh9870.toocruelpixeldungeontrials'
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
-        appVersionCode = 936
-        appVersionName = '0.20.0'
+        appVersionCode = 937
+        appVersionName = '0.20.1'
 
         appJavaCompatibility = JavaVersion.VERSION_11
 
