@@ -23,7 +23,7 @@
 
 - Made Forced Pacifism conflict with Extermination
 - Randomize function allowing to start custom run with 0 modifiers
-- Empty map border with loft leading to bombs explosing outside the map
+- Empty map border with loft leading to bombs exploding outside the map
 
 ## [0.19.0]
 

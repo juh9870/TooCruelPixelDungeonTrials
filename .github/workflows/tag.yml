@@ -50,4 +50,6 @@ jobs:
           files: |
               build/*.apk
               build/*.jar
+              build/windows.zip
+              build/linux.tar.gz
 

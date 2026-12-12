@@ -27,7 +27,10 @@ move-binaries: __always
 	mv ./build/aligned.apk ./build/android.apk
 	mv desktop/build/libs/desktop-*.jar ./build/desktop.jar
 
-full-build: build sign-release-apk move-binaries
+pack-desktop: __always
+	./tools/pack_jre.sh ./build/desktop.jar
+
+full-build: build sign-release-apk move-binaries pack-desktop
 
 fix:
 	ktlint -F

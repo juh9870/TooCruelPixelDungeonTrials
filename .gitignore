@@ -12,6 +12,7 @@
 .gradle_home/
 build/
 release/
+jdk/
 
 # Local configuration file (sdk path, etc)
 local.properties
