@@ -34,10 +34,15 @@ jobs:
       - name: Move binaries
         run: make move-binaries
 
+      # 5
+      - name: Pack desktop bundles
+        run: make pack-desktop
+
+      # 6
       - name: Get version
         run: echo "VERSION_CODE=$(sed -n 's/.*appVersionCode *= *\([0-9]\+\).*/\1/p' build.gradle)" >> $GITHUB_ENV
 
-      # 5
+      # 7
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
