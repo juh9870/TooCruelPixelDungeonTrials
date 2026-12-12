@@ -6,6 +6,10 @@
 
 > Released on ReleaseDate
 
+### Added
+
+- Bundled desktop builds (by juh9870)
+
 ## [0.20.0]
 
 > Released on 2026-12-09
